@@ -1,0 +1,58 @@
+from sqladmin import ModelView
+from sqlmodel import select
+from sqlalchemy.orm import selectinload
+from organization.models import Institution, Campus, Section, Floor
+
+category = "Organization"
+
+
+class InstitutionAdmin(ModelView, model=Institution):
+    name = "Institution"
+    name_plural = "Institutions"
+    icon = "fa-solid fa-building-columns"
+    category = category
+    
+    column_list = [Institution.id, Institution.name, Institution.acronym]
+    column_searchable_list = [Institution.name, Institution.acronym]
+
+
+class CampusAdmin(ModelView, model=Campus):
+    name = "Campus"
+    name_plural = "Campuses"
+    icon = "fa-solid fa-school"
+    category = category
+    
+    column_list = [Campus.id, Campus.name, Campus.acronym, Campus.institution]
+    column_searchable_list = [Campus.name, Campus.acronym]
+    
+
+class SectionAdmin(ModelView, model=Section):
+    name = "Section"
+    name_plural = "Sections"
+    icon = "fa-solid fa-layer-group"
+    category = category
+    
+    column_list = [Section.id, Section.name, Section.campus]
+    column_searchable_list = [Section.name]
+    
+    def list_query(self, request):
+        return select(self.model).options(selectinload(Section.campus).selectinload(Campus.institution))
+    
+    def detail_query(self, request):
+        return select(self.model).options(selectinload(Section.campus).selectinload(Campus.institution))
+
+class FloorAdmin(ModelView, model=Floor):
+    name = "Floor"
+    name_plural = "Floors"
+    icon = "fa-solid fa-stairs"
+    category = category
+    
+    column_list = [Floor.id, Floor.number, Floor.section_id]
+    column_searchable_list = [Floor.number]
+
+
+def register_organization_admin(admin):
+    admin.add_view(InstitutionAdmin)
+    admin.add_view(CampusAdmin)
+    admin.add_view(SectionAdmin)
+    admin.add_view(FloorAdmin)
