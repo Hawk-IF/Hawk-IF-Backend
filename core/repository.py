@@ -57,23 +57,22 @@ class DataRepository(Generic[ModelType]):
         self.session.refresh(model_in)
         return model_in
     
-    def update_by_id(self, id: UUID, model_in: ModelType) -> ModelType:
+    def update_by_id(self, id: UUID, data : dict) -> ModelType:
         stmt = (
             update(self.model)
             .where(self.model.id == id)
-            .values(**model_in.model_dump())
-            .execution_options(synchronize_session="fetch")
+            .values(**data)
+            .returning(self.model)
         )
         
-        self.session.exec(stmt)
-        self.session.refresh(model_in)
+        result = self.session.exec(stmt)
+        updated_model = result.scalars().first()
         
-        return model_in
+        return updated_model
 
     def delete_by_id(self, id: UUID) -> None:
         db_obj = self.get_by_id(id)
         self.session.delete(db_obj)
-    
     
 
 class BaseRepository(
