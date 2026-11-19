@@ -1,6 +1,7 @@
 import uuid
 from typing import List
 from sqlmodel import Field, Relationship
+from sqlalchemy import UniqueConstraint
 
 from core.models import BaseModel
 from core.constants import MEDIUM_CHAR_SIZE , SHORT_CHAR_SIZE
@@ -22,6 +23,11 @@ class Institution(BaseModel, table=True):
 
 class Campus(BaseModel, table=True):
     __tablename__ = "campuses"
+    
+    __table_args__ = (
+        UniqueConstraint("name","institution_id",name="uq_name_campus_institution"),
+        UniqueConstraint("name","institution_id","acronym",name="uq_name_acronym_campus_institution"),
+    )
 
     name: str = Field(nullable=False, max_length=MEDIUM_CHAR_SIZE)
     acronym: str = Field(nullable=False, max_length=SHORT_CHAR_SIZE)
@@ -41,11 +47,16 @@ class Campus(BaseModel, table=True):
 class Section(BaseModel, table=True):
     __tablename__ = "sections"
 
+    __table_args__ = (
+        UniqueConstraint("name","campus_id",name="uq_name_and_campus_section"),
+    )
+
     name: str = Field(nullable=False, max_length=MEDIUM_CHAR_SIZE)
     
     campus_id: uuid.UUID = Field(foreign_key="campuses.id", nullable=False)
 
     campus: Campus = Relationship(back_populates="sections")
+    
     floors: List["Floor"] = Relationship(
         back_populates="section", 
         sa_relationship_kwargs={"cascade": "all, delete-orphan"}
