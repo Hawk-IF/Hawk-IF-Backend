@@ -43,6 +43,5 @@ def update_campus(
     status_code=status.HTTP_204_NO_CONTENT,
 )
 def delete_campus(campus_id: UUID, repository: campus_repository_dep) -> Response:
-    repository.get_by_id(campus_id)
     repository.delete_by_id(campus_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

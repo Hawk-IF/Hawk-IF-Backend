@@ -253,12 +253,6 @@ class TestUpdateInstitutionRoute:
         
         assert response.status_code == 409
         
-        
-        
-        
-          
-        
-        
     def test_if_update_institution_raise_not_found(self , client : TestClient , institution_model : Institution):
         new_name = "teste"
         response = client.patch(url + str(uuid4()),json={"name" : new_name})

@@ -68,6 +68,10 @@ class Section(BaseModel, table=True):
 
 class Floor(BaseModel, table=True):
     __tablename__ = "floors"
+    
+    __table_args__ = (
+        UniqueConstraint("number","section_id",name="uq_number_and_section_floor"),
+    )
 
     number: int = Field(default=0, nullable=False)
     

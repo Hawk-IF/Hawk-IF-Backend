@@ -7,6 +7,8 @@ from organization.deps import institution_repository_dep
 from organization.models import Institution
 from organization.schemas import InstitutionCreate, InstitutionRead, InstitutionUpdate , FilterInstitution
 
+from core.utils import valid_updated_data
+
 router = APIRouter(tags=["institutions"])
 
 
@@ -55,7 +57,7 @@ def update_institution(
     repository: institution_repository_dep,
 ) -> Institution:
     repository.get_by_id(institution_id)
-    not_none_data = data.model_dump(exclude_unset=True)
+    not_none_data = valid_updated_data(data)
     return repository.update_by_id(institution_id, not_none_data)
 
 
