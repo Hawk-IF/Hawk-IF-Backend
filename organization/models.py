@@ -2,10 +2,13 @@ import uuid
 from typing import List
 from sqlmodel import Field, Relationship
 from sqlalchemy import UniqueConstraint
+from typing import TYPE_CHECKING
 
 from core.models import BaseModel
 from core.constants import MEDIUM_CHAR_SIZE , SHORT_CHAR_SIZE
 
+if TYPE_CHECKING:
+    from account.models import User
 
 class Institution(BaseModel, table=True):
     __tablename__ = "institutions"
@@ -39,9 +42,7 @@ class Campus(BaseModel, table=True):
         back_populates="campus", 
         sa_relationship_kwargs={"cascade": "all, delete-orphan"}
     )
-    
-    def __str__(self):
-        return f"{self.institution.acronym} - {self.acronym}"
+    users : list["User"] = Relationship(back_populates="campus")
 
 
 class Section(BaseModel, table=True):
