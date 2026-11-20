@@ -1,6 +1,7 @@
-from sqlmodel import SQLModel , Session
+from sqlmodel import Session
 
 from account import models
+from account.repositories import GroupRepository
 
 
 def create_groups(session : Session):
@@ -8,12 +9,11 @@ def create_groups(session : Session):
         "teacher","coordinator","coads","student"
     ]
     
+    repository = GroupRepository(session)
     for group in system_groups:
-        session.add(models.Group(name=group))
+        repository.get_or_create(models.Group(name=group))
     
     session.commit()
 
-def setup(engine , session):
-    
-    SQLModel.metadata.create_all(engine)
-    #create_groups(session)
+def setup(session: Session) -> None:
+    create_groups(session)

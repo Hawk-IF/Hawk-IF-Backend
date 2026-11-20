@@ -1,4 +1,7 @@
 from sqlmodel import create_engine , Session
+from fastapi import Depends
+from typing import Annotated
+
 from configs.settings import settings
 
 # ISSUE: criar forma dinamica de realizar o calculo de pool de conexões futuramente
@@ -22,3 +25,6 @@ def get_session():
             raise
         finally:
             session.close()
+            
+            
+session_dep = Annotated[Session , Depends(get_session)]
