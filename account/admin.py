@@ -1,5 +1,9 @@
 from sqladmin import ModelView
 from account.models import User, Group
+from sqlmodel import select
+from sqlalchemy.orm import selectinload
+
+from organization.models import Campus , Section
 
 category = "Account"
 
@@ -12,6 +16,9 @@ class UserAdmin(ModelView, model=User):
     column_list = [User.id, User.name, User.email, User.registration, User.is_staff]
     column_searchable_list = [User.name, User.email, User.registration]
     column_sortable_list = [User.name, User.created_at]
+    
+    def details_query(self, request):
+        return select(self.model).options(selectinload(self.model.campus).selectinload(Campus.institution))
 
 
 class GroupAdmin(ModelView, model=Group):
