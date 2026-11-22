@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Response, status , Query
+from fastapi import APIRouter, Response, status , Query
 
 
 from organization.deps import institution_repository_dep
@@ -9,8 +9,10 @@ from organization.schemas import InstitutionCreate, InstitutionRead, Institution
 
 from core.utils import valid_updated_data
 
-router = APIRouter(tags=["institutions"])
+from account.decorators import require_groups
+from account.groups import SystemGroups
 
+router = APIRouter(tags=["institutions"])
 
 @router.post(
     "/institutions/",

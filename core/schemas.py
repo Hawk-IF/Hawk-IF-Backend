@@ -10,7 +10,7 @@ class BaseSystemSchema(BaseModel):
 class PaginationSchema(BaseModel):
     limit : Optional[int] = Field(
         default=PAGE_SIZE,
-        lt=50,
+        le=50,
         gt=0,
         examples=[
             10,20,25

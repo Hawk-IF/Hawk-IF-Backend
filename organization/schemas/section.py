@@ -11,7 +11,6 @@ class SectionCreate(BaseModel):
         min_length=1,
         max_length=MEDIUM_CHAR_SIZE
     )
-    campus_id: UUID
 
 
 class SectionUpdate(SectionCreate):
@@ -20,7 +19,6 @@ class SectionUpdate(SectionCreate):
         min_length=1,
         max_length=MEDIUM_CHAR_SIZE
     )
-    campus_id: UUID | None = Field(default=None)
 
 
 class SectionRead(BaseSystemSchema):

@@ -14,7 +14,9 @@ class InstitutionAdmin(ModelView, model=Institution):
     
     column_list = [Institution.id, Institution.name, Institution.acronym]
     column_searchable_list = [Institution.name, Institution.acronym]
-
+    column_formatters_detail = {
+        Institution.campuses : lambda model , table : [f"{model.acronym} - {campus.name}" for campus in model.campuses ]
+    }
 
 class CampusAdmin(ModelView, model=Campus):
     name = "Campus"
@@ -33,14 +35,22 @@ class SectionAdmin(ModelView, model=Section):
     category = category
     
     column_list = [Section.id, Section.name, Section.campus]
-    column_searchable_list = [Section.name]
+    column_searchable_list = [Section.name , Section.campus_id , Section.id]
+    
+    column_formatters = {
+        Section.campus : lambda model , table :f"{model.campus.institution.acronym} - {model.campus.name}"
+    }
+    
+    column_formatters_detail = {
+        Section.campus : lambda model , table :f"{model.campus.institution.acronym} - {model.campus.name}"
+    }
     
     def list_query(self, request):
         return select(self.model).options(selectinload(Section.campus).selectinload(Campus.institution))
     
-    def detail_query(self, request):
+    def details_query(self, request):
         return select(self.model).options(selectinload(Section.campus).selectinload(Campus.institution))
-
+    
 class FloorAdmin(ModelView, model=Floor):
     name = "Floor"
     name_plural = "Floors"
@@ -48,7 +58,8 @@ class FloorAdmin(ModelView, model=Floor):
     category = category
     
     column_list = [Floor.id, Floor.number, Floor.section_id]
-    column_searchable_list = [Floor.number]
+    column_searchable_list = [Floor.number , Floor.section_id]
+
 
 
 def register_organization_admin(admin):

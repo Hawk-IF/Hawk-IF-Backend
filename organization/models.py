@@ -9,6 +9,7 @@ from core.constants import MEDIUM_CHAR_SIZE , SHORT_CHAR_SIZE
 
 if TYPE_CHECKING:
     from account.models import User
+    from rooms.models import Room
 
 class Institution(BaseModel, table=True):
     __tablename__ = "institutions"
@@ -43,6 +44,7 @@ class Campus(BaseModel, table=True):
         sa_relationship_kwargs={"cascade": "all, delete-orphan"}
     )
     users : list["User"] = Relationship(back_populates="campus")
+    
 
 
 class Section(BaseModel, table=True):
@@ -74,7 +76,9 @@ class Floor(BaseModel, table=True):
         UniqueConstraint("number","section_id",name="uq_number_and_section_floor"),
     )
 
-    number: int = Field(default=0, nullable=False)
+    number: int = Field(default=0, nullable=False , ge=0)
     
     section_id: uuid.UUID = Field(foreign_key="sections.id", nullable=False)
+    
     section: Section = Relationship(back_populates="floors")
+    rooms: list["Room"] = Relationship(back_populates="floor")
