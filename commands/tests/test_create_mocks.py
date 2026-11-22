@@ -13,6 +13,8 @@ from commands.create_mocks import (
     read_quantities,
 )
 from organization.models import Campus, Floor, Institution, Section
+from rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
+from rooms.models import Device, Room
 
 
 @pytest.fixture
@@ -30,7 +32,7 @@ def session() -> Iterator[Session]:
 
 
 def test_read_quantities_uses_defaults_and_accepts_zero() -> None:
-    answers = iter(["", "0", "2", "3", "4"])
+    answers = iter(["", "0", "2", "3", "4", "6", "7"])
 
     quantities = read_quantities(lambda _: next(answers))
 
@@ -40,11 +42,13 @@ def test_read_quantities_uses_defaults_and_accepts_zero() -> None:
         "sections": 2,
         "floors": 3,
         "users": 4,
+        "rooms": 6,
+        "devices": 7,
     }
 
 
 def test_read_quantities_retries_invalid_values(capsys: pytest.CaptureFixture[str]) -> None:
-    answers = iter(["invalid", "-1", "0", "0", "0", "0", "0"])
+    answers = iter(["invalid", "-1", "0", "0", "0", "0", "0", "0", "0"])
 
     quantities = read_quantities(lambda _: next(answers))
 
@@ -57,11 +61,13 @@ def test_create_mock_data_populates_all_models(
     faker: Faker,
 ) -> None:
     quantities = {
-        "institutions": 2,
-        "campuses": 3,
+        "institutions": 1,
+        "campuses": 2,
         "sections": 2,
-        "floors": 4,
-        "users": 3,
+        "floors": 1,
+        "users": 2,
+        "rooms": 1,
+        "devices": 2,
     }
     session.add_all(Group(name=group.value) for group in SystemGroups)
     session.flush()
@@ -72,23 +78,33 @@ def test_create_mock_data_populates_all_models(
         **quantities,
         "user_groups": created["user_groups"],
     } == created
-    assert len(session.exec(select(Institution)).all()) == 2
+    assert len(session.exec(select(Institution)).all()) == 1
     campuses = session.exec(select(Campus)).all()
     sections = session.exec(select(Section)).all()
     floors = session.exec(select(Floor)).all()
     users = session.exec(select(User)).all()
     user_groups = session.exec(select(UserGroups)).all()
 
-    assert len(campuses) == 3
-    assert len(sections) == 2
+    assert len(campuses) == 2
+    assert len(sections) == 4
     assert len(floors) == 4
     assert len(session.exec(select(Group)).all()) == len(SystemGroups)
-    assert len(users) == 3
-    assert 3 <= len(user_groups) <= 6
+    assert len(users) == 4
+    assert 4 <= len(user_groups) <= 8
     assert all(campus.institution_id for campus in campuses)
     assert all(section.campus_id for section in sections)
     assert all(floor.section_id for floor in floors)
     assert all(user.campus_id for user in users)
+    rooms = session.exec(select(Room)).all()
+    devices = session.exec(select(Device)).all()
+    assert len(rooms) == 4
+    assert len(devices) == 8
+    assert all(room.floor_id for room in rooms)
+    assert all(device.room_id for device in devices)
+    assert len({device.ip for device in devices}) == 8
+    assert all(room.status in list(RoomsStatus) for room in rooms)
+    assert all(room.type in list(RoomsTypes) for room in rooms)
+    assert all(device.type in list(DevicesTypes) for device in devices)
     links_per_user = {
         user.id: sum(link.user_id == user.id for link in user_groups)
         for user in users
@@ -99,6 +115,16 @@ def test_create_mock_data_populates_all_models(
         in {group.value for group in SystemGroups}
         for link in user_groups
     )
+    for campus in campuses:
+        assert sum(user.campus_id == campus.id for user in users) == 2
+    for campus in campuses:
+        assert sum(section.campus_id == campus.id for section in sections) == 2
+    for section in sections:
+        assert sum(floor.section_id == section.id for floor in floors) == 1
+    for floor in floors:
+        assert sum(room.floor_id == floor.id for room in rooms) == 1
+    for room in rooms:
+        assert sum(device.room_id == room.id for device in devices) == 2
 
 
 def test_create_mock_data_requires_parents_before_writing(session: Session) -> None:
@@ -135,3 +161,15 @@ def test_create_mock_data_requires_existing_system_groups_for_users(
         create_mock_data(session, quantities)
 
     assert session.exec(select(Institution)).all() == []
+
+
+def test_create_mock_data_requires_existing_floors_for_rooms(
+    session: Session,
+) -> None:
+    quantities = dict.fromkeys(DEFAULT_QUANTITIES, 0)
+    quantities["rooms"] = 1
+
+    with pytest.raises(ValueError, match="andares"):
+        create_mock_data(session, quantities)
+
+    assert session.exec(select(Room)).all() == []

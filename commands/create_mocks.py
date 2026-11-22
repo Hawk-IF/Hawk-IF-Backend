@@ -15,6 +15,8 @@ if __package__ in (None, ""):
 from account.groups import SystemGroups
 from account.models import Group, User, UserGroups
 from organization.models import Campus, Floor, Institution, Section
+from rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
+from rooms.models import Device, Room
 
 DEFAULT_QUANTITIES: dict[str, int] = {
     "institutions": 5,
@@ -22,14 +24,18 @@ DEFAULT_QUANTITIES: dict[str, int] = {
     "sections": 5,
     "floors": 5,
     "users": 5,
+    "rooms": 5,
+    "devices": 5,
 }
 
 MODEL_PROMPTS: dict[str, str] = {
     "institutions": "Instituições",
-    "campuses": "Campi",
-    "sections": "Seções",
-    "floors": "Andares",
-    "users": "Usuários",
+    "campuses": "Campi por instituição",
+    "sections": "Seções por campus",
+    "floors": "Andares por seção",
+    "users": "Usuários por campus",
+    "rooms": "Salas por andar",
+    "devices": "Dispositivos por sala",
 }
 
 logger = logging.getLogger(__name__)
@@ -107,10 +113,18 @@ def create_mock_data(
     existing_campuses = list(session.exec(select(Campus)).all())
     existing_sections = list(session.exec(select(Section)).all())
     existing_floors = list(session.exec(select(Floor)).all())
+    existing_rooms = list(session.exec(select(Room)).all())
+    existing_devices = list(session.exec(select(Device)).all())
     system_group_names = [group.value for group in SystemGroups]
     system_groups = list(
         session.exec(select(Group).where(Group.name.in_(system_group_names))).all()
     )
+    if quantities["users"] and not system_groups:
+        raise ValueError(
+            "Nenhum grupo definido em SystemGroups foi encontrado no banco. "
+            "Inicie a aplicação para cadastrar os grupos de sistema antes de "
+            "criar usuários de mock."
+        )
 
     institutions = [
         Institution(
@@ -124,14 +138,16 @@ def create_mock_data(
         quantities["campuses"], institution_options, "instituições", "campi"
     )
 
-    campuses = [
-        Campus(
-            name=f"{data_faker.city()} Mock {token}-{index}",
-            acronym=f"C{token}{index}",
-            institution_id=institution_options[index % len(institution_options)].id,
-        )
-        for index in range(quantities["campuses"])
-    ]
+    campuses: list[Campus] = []
+    for institution_index, institution in enumerate(institution_options):
+        for campus_index in range(quantities["campuses"]):
+            campuses.append(
+                Campus(
+                    name=f"{data_faker.city()} Mock {token}-{institution_index}-{campus_index}",
+                    acronym=f"C{token}{institution_index}{campus_index}",
+                    institution_id=institution.id,
+                )
+            )
     campus_options = [*existing_campuses, *campuses]
     _require_available_parents(
         quantities["sections"], campus_options, "campi", "seções"
@@ -140,13 +156,15 @@ def create_mock_data(
         quantities["users"], campus_options, "campi", "usuários"
     )
 
-    sections = [
-        Section(
-            name=f"{data_faker.word().title()} Mock {token}-{index}",
-            campus_id=campus_options[index % len(campus_options)].id,
-        )
-        for index in range(quantities["sections"])
-    ]
+    sections: list[Section] = []
+    for campus_index, campus in enumerate(campus_options):
+        for section_index in range(quantities["sections"]):
+            sections.append(
+                Section(
+                    name=f"{data_faker.word().title()} Mock {token}-{campus_index}-{section_index}",
+                    campus_id=campus.id,
+                )
+            )
     section_options = [*existing_sections, *sections]
     _require_available_parents(
         quantities["floors"], section_options, "seções", "andares"
@@ -158,28 +176,102 @@ def create_mock_data(
             next_floor_by_section[floor.section_id], floor.number + 1
         )
     floors: list[Floor] = []
-    for index in range(quantities["floors"]):
-        section = section_options[index % len(section_options)]
-        floor_number = next_floor_by_section[section.id]
-        floors.append(Floor(number=floor_number, section_id=section.id))
-        next_floor_by_section[section.id] += 1
+    for section_index, section in enumerate(section_options):
+        for _ in range(quantities["floors"]):
+            floor_number = next_floor_by_section[section.id]
+            floors.append(Floor(number=floor_number, section_id=section.id))
+            next_floor_by_section[section.id] += 1
+    floor_options = [*existing_floors, *floors]
+    _require_available_parents(
+        quantities["rooms"], floor_options, "andares", "salas"
+    )
 
-    if quantities["users"] and not system_groups:
-        raise ValueError(
-            "Nenhum grupo definido em SystemGroups foi encontrado no banco. "
-            "Inicie a aplicação para cadastrar os grupos de sistema antes de "
-            "criar usuários de mock."
+    next_room_number_by_floor: dict[uuid.UUID, int] = defaultdict(lambda: 1)
+    for room in existing_rooms:
+        next_room_number_by_floor[room.floor_id] = max(
+            next_room_number_by_floor[room.floor_id], room.number + 1
         )
-    users = [
-        User(
-            name=data_faker.name(),
-            registration=f"MOCK-{token}-{index}",
-            email=f"mock.{token.lower()}.{index}@example.test",
-            is_staff=False,
-            campus_id=campus_options[index % len(campus_options)].id,
-        )
-        for index in range(quantities["users"])
-    ]
+    rooms: list[Room] = []
+    room_types = list(RoomsTypes)
+    room_statuses = list(RoomsStatus)
+    for floor_index, floor in enumerate(floor_options):
+        for room_index in range(quantities["rooms"]):
+            room_number = next_room_number_by_floor[floor.id]
+            room_type = room_types[
+                (floor_index + room_index) % len(room_types)
+            ]
+            rooms.append(
+                Room(
+                    name=f"Sala Mock {token}-{floor_index}-{room_index}",
+                    number=room_number,
+                    status=room_statuses[
+                        (floor_index + room_index) % len(room_statuses)
+                    ],
+                    type=room_type,
+                    capacity=data_faker.random_int(min=10, max=60),
+                    description=f"Sala de mock criada automaticamente ({token}).",
+                    floor_id=floor.id,
+                )
+            )
+            next_room_number_by_floor[floor.id] += 1
+    room_options = [*existing_rooms, *rooms]
+    _require_available_parents(
+        quantities["devices"], room_options, "salas", "dispositivos"
+    )
+
+    device_types = list(DevicesTypes)
+    existing_ips = {device.ip for device in existing_devices}
+    devices: list[Device] = []
+    device_index = 0
+    for room_index, room in enumerate(room_options):
+        for device_number in range(quantities["devices"]):
+            ip_address = (
+                f"10.{(device_index // 250) + 1}"
+                f".{(device_index % 250) + 1}"
+                f".{len(existing_ips) % 250 + 1}"
+            )
+            while ip_address in existing_ips:
+                ip_address = data_faker.ipv4_private()
+            existing_ips.add(ip_address)
+            devices.append(
+                Device(
+                    name=f"Device Mock {token}-{room_index}-{device_number}",
+                    ip=ip_address,
+                    mask="255.255.255.0",
+                    type=device_types[
+                        (room_index + device_number) % len(device_types)
+                    ],
+                    room_id=room.id,
+                )
+            )
+            device_index += 1
+    users: list[User] = []
+    user_index = 0
+    for campus_index, campus in enumerate(campus_options):
+        for user_number in range(quantities["users"]):
+            users.append(
+                User(
+                    name=data_faker.name(),
+                    registration=f"MOCK-{token}-{user_index}",
+                    email=f"mock.{token.lower()}.{user_index}@example.test",
+                    is_staff=False,
+                    campus_id=campus.id,
+                )
+            )
+            user_index += 1
+    session.add_all(institutions)
+    session.flush()
+    session.add_all(campuses)
+    session.flush()
+    session.add_all(sections)
+    session.flush()
+    session.add_all(floors)
+    session.flush()
+    session.add_all(rooms)
+    session.flush()
+    session.add_all(devices)
+    session.add_all(users)
+    session.flush()
     user_groups = []
     for user in users:
         group_count = random.randint(1, min(2, len(system_groups)))
@@ -188,15 +280,6 @@ def create_mock_data(
             for group in random.sample(system_groups, group_count)
         )
 
-    session.add_all(institutions)
-    session.flush()
-    session.add_all(campuses)
-    session.flush()
-    session.add_all(sections)
-    session.flush()
-    session.add_all(floors)
-    session.add_all(users)
-    session.flush()
     session.add_all(user_groups)
     session.flush()
 
