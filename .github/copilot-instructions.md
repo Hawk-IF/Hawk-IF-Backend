@@ -1,0 +1,1 @@
+Read AGENTS.md from the repository root and follow all instructions, rules, and tech stack guidelines defined inside it for every task.
