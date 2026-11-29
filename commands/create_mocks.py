@@ -12,11 +12,11 @@ from sqlmodel import Session, select
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from account.groups import SystemGroups
-from account.models import Group, User, UserGroups
-from organization.models import Campus, Floor, Institution, Section
-from rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
-from rooms.models import Device, Room
+from api.account.groups import SystemGroups
+from api.account.models import Group, User, UserGroups
+from api.organization.models import Campus, Floor, Institution, Section
+from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
+from api.rooms.models import Device, Room
 
 DEFAULT_QUANTITIES: dict[str, int] = {
     "institutions": 5,

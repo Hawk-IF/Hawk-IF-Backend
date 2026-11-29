@@ -10,13 +10,13 @@ from configs.setup import setup
 from configs.database import engine
 from configs.err_handler import global_integrity_error_handler
 
-from account.admin import register_account_admin 
-from organization.admin import register_organization_admin
-from rooms.admin import register_rooms_admin
+from api.account.admin import register_account_admin 
+from api.organization.admin import register_organization_admin
+from api.rooms.admin import register_rooms_admin
 
-from account import routes as AccountRouting
-from organization import routes as OrganizationRouting
-from rooms import routes as RoomsRouting
+from api.account import routes as AccountRouting
+from api.organization import routes as OrganizationRouting
+from api.rooms import routes as RoomsRouting
 
 @asynccontextmanager
 async def lifespan(app : FastAPI):

@@ -6,9 +6,9 @@ from sqlalchemy import delete
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     
-from rooms.models import Device , Room
-from organization.models import Floor , Section , Campus , Institution
-from account.models import User , Group , UserGroups
+from api.rooms.models import Device , Room
+from api.organization.models import Floor , Section , Campus , Institution
+from api.account.models import User , Group , UserGroups
     
 from configs.database import engine
 

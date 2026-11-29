@@ -1,0 +1,45 @@
+from sqlmodel import Session , select , func
+from uuid import UUID
+
+from api.core.repository import BaseRepository
+from api.rooms.models import Device, Room
+
+from api.organization.models import Section , Floor
+
+
+class RoomRepository(BaseRepository[Room]):
+    def __init__(self, session: Session):
+        super().__init__(Room, session,[Room,Section])
+
+    def base_select(self):
+        return select(self.model).join(self.model.floor).join(Floor.section) 
+    
+    def get_by_id(self, id , campus_id : UUID):
+        query = self.base_select().where(self.model.id == id , Section.campus_id == campus_id)
+        result = self.session.exec(query).first()
+        
+        if result is None:
+            self._raise_not_found()
+            
+        return result
+    
+    def get_quantity_by_status(self , campus_id):
+        query = (
+            select(
+                self.model.status,
+                func.count(self.model.status)
+            )
+            .join(self.model.floor)
+            .join(Floor.section)
+            .where(Section.campus_id == campus_id)
+            .group_by(self.model.status)
+            
+        )
+        
+        return self.session.exec(query).all()
+
+class DeviceRepository(BaseRepository[Device]):
+    def __init__(self, session: Session):
+        super().__init__(Device, session)
+        
+    

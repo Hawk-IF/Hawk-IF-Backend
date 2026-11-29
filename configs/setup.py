@@ -1,13 +1,13 @@
 from sqlmodel import Session
 
-from account.repositories import GroupRepository , UserRepository
-from account.groups import SystemGroups
-from account.models import User
+from api.account.repositories import GroupRepository , UserRepository
+from api.account.groups import SystemGroups
+from api.account.models import User
 
-from organization.models import Institution , Campus
-from organization.repositories import InstitutionRepository , CampusRepository
+from api.organization.models import Institution , Campus
+from api.organization.repositories import InstitutionRepository , CampusRepository
 
-from core.environments import get_environment_is_equal
+from api.core.environments import get_environment_is_equal
 
 is_dev_environment = get_environment_is_equal("development")
 

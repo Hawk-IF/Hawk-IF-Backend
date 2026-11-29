@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError
 
 
-from core.error_extract import _extract_postgres_error , _extract_sqlite_error
+from api.core.error_extract import _extract_postgres_error , _extract_sqlite_error
 
 async def global_integrity_error_handler(request: Request, exc: IntegrityError):
     orig = exc.orig

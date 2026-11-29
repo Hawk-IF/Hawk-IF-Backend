@@ -9,6 +9,7 @@ dependencies = [
     "fastapi>=0.162.7",
     "pika>=1.5.0",
     "psycopg>=3.3.9",
+    "psycopg-binary>=3.3.9",
     "psycopg2-binary>=2.9.13",
     "pwdlib[bcrypt]>=0.4.0",
     "pydantic-settings>=2.16.3",

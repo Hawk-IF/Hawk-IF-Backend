@@ -6,7 +6,7 @@ from faker import Faker
 
 from configs.database import get_session
 
-from core.tests.utils import CreateDataUtil
+from api.core.tests.utils import CreateDataUtil
 
 from main import app
 

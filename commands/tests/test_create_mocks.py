@@ -5,16 +5,16 @@ from faker import Faker
 from sqlmodel import Session, SQLModel, create_engine, select
 from sqlmodel.pool import StaticPool
 
-from account.groups import SystemGroups
-from account.models import Group, User, UserGroups
+from api.account.groups import SystemGroups
+from api.account.models import Group, User, UserGroups
 from commands.create_mocks import (
     DEFAULT_QUANTITIES,
     create_mock_data,
     read_quantities,
 )
-from organization.models import Campus, Floor, Institution, Section
-from rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
-from rooms.models import Device, Room
+from api.organization.models import Campus, Floor, Institution, Section
+from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
+from api.rooms.models import Device, Room
 
 
 @pytest.fixture
