@@ -15,7 +15,7 @@ class RoomAdmin(ModelView, model=Room):
     category = category
     
     column_list = [Room.floor , Room.name , Room.number]
-    column_searchable_list = [Room.name, Room.number , Room.type]
+    column_searchable_list = [Room.id,Room.name, Room.number , Room.type]
     
     column_formatters = {
         Room.floor : lambda model , table : f"{model.floor.section} - {model.floor.section.campus.name} - {model.floor.section.campus.institution.acronym}"

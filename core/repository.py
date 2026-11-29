@@ -7,9 +7,10 @@ from fastapi import HTTPException, status
 ModelType = TypeVar("ModelType", bound=SQLModel)
 
 class ReadRepository(Generic[ModelType]):
-    def __init__(self, model: Type[ModelType], session: Session):
+    def __init__(self, model: Type[ModelType], session: Session , extra_models = []):
         self.model = model
-        self.session = session     
+        self.session = session   
+        self.extra_models = extra_models
             
     def _raise_not_found(self):
         raise HTTPException(
@@ -20,17 +21,18 @@ class ReadRepository(Generic[ModelType]):
     def base_select(self):
         return select(self.model)
     
-    def _get_filters(self ,model , **filters):
-        clauses = [
-            getattr(model, field) == value
-            for field, value in filters.items()
-            if value is not None
-        ]
+    def _get_filters(self ,**filters):
+        clauses = []
+        
+        for field , value in filters.items():
+            for model in self.extra_models:
+                if hasattr(model , field):
+                    clauses.append(getattr(model , field) == value)
         
         return clauses
         
     def _select_or_filter(self , **filters):
-        clauses = self._get_filters(self.model,**filters)
+        clauses = self._get_filters(**filters)
         return self.base_select().where(or_(*clauses))
 
     def get_first(self , **filters)->ModelType:

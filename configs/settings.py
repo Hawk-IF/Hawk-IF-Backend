@@ -9,7 +9,6 @@ ENV_FILE_PATH = BASE_DIR / ".env"
 
 class Settings(BaseSettings):
     # Configurações Gerais da Aplicação
-    
     PROJECT_NAME: str = "Hawk IF"
     PROJECT_DESCRIPTION : str = "O Hawk If é um sistema de gerenciamento de salas automatizado que funciona atraves de sensores colocados em cada sala,  ele permite ver o status de um sala e agendar seu uso junto a um gerenciamento de seus recursos"
     PROJECT_VERSION : str = "0.1.0"
@@ -50,7 +49,19 @@ class Settings(BaseSettings):
     REDIS_PASSWORD: str | None = None
     REDIS_DB: int = 0
 
-
+    @computed_field
+    @property
+    def REDIS_URL(self) -> str:
+        return str(
+            RedisDsn.build(
+                scheme="redis",
+                host=self.REDIS_HOST,
+                port=self.REDIS_PORT,
+                password=self.REDIS_PASSWORD,
+            )
+        )
+        
+    
     # Celery
     CELERY_BROKER_URL: RedisDsn
     CELERY_RESULT_BACKEND: RedisDsn
