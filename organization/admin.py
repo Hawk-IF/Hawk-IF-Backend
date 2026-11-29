@@ -49,7 +49,8 @@ class SectionAdmin(ModelView, model=Section):
         return select(self.model).options(selectinload(Section.campus).selectinload(Campus.institution))
     
     def details_query(self, request):
-        return select(self.model).options(selectinload(Section.campus).selectinload(Campus.institution))
+        query = super().details_query(request)
+        return query.options(selectinload(Section.campus).selectinload(Campus.institution))
     
 class FloorAdmin(ModelView, model=Floor):
     name = "Floor"

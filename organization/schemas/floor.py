@@ -31,3 +31,10 @@ class FloorFilter(
     PaginationSchema
 ):
     pass
+
+class SimpleSectionSchema(BaseModel):
+    name : str
+    
+class SimpleFloorSectionSchema(BaseModel):
+    number : int
+    section : SimpleSectionSchema
