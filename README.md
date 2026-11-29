@@ -3,14 +3,15 @@ Backend do [Hawk IFRN](https://github.com/Hawk-IF/) criado com
 python e utilizando fastapi
 
 ## Sumario
-- [Docs](#documentação-e-readme)
-- [Rodando o Projeto](#como-rodar)
+- [O que você encontra aqui](#o-que-você-encontra-aqui)
+- [Como Rodar](#como-rodar)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Migrações de banco de dados](#migrações-de-banco-de-dados)
 
-## Documentação e readme
-O sistema tem seu proprio [repositorio de documentação](https://github.com/Hawk-IF/Hawk-IF-Docs)
-o repositorio do backend apenas tem alguns arquivos minimos como o 
-readme, para dar suporte rapido sem a necessidade de abrir outro repositorio
-ou buscar dentro de pastas e arquivos gigantes
+## O que você encontra aqui
+- **Neste README:** requisitos, instruções para instalar e executar o backend, variáveis de ambiente e comandos de migração do banco.
+- **Em [`/docs`](docs/):** [permissões](docs/permissions.md), [comandos](docs/commands/) e [histórico de alterações](docs/changelog.md).
+- **Na documentação completa:** consulte o [repositório de documentação do Hawk IF](https://github.com/Hawk-IF/Hawk-IF-Docs).
 
 
 ## Como Rodar
@@ -43,6 +44,32 @@ com o uv use:
 ```bash
 uv run main.py
 ```
+
+## Variáveis de ambiente
+
+Copie o arquivo [.env.example](.env.example) para `.env` e ajuste os valores para o seu ambiente. Não compartilhe nem versione o arquivo `.env`, pois ele pode conter credenciais e chaves secretas.
+
+| Chave | Descrição |
+|---|---|
+| `ENVIRONMENT` | Ambiente da aplicação: `development` ou `production`. |
+| `DEBUG` | Ativa ou desativa o modo de depuração. |
+| `SECRET_KEY` | Chave secreta geral da aplicação. |
+| `CORS_ALLOWED_ORIGINS` | Lista JSON de origens permitidas pelo CORS, incluindo protocolo e porta quando aplicável. |
+| `JWT_SECRET_KEY` | Chave secreta destinada à configuração de JWT. |
+| `JWT_ALGORITHM` | Algoritmo usado para JWT. |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Validade do token de acesso, em minutos. |
+| `REFRESH_TOKEN_EXPIRE_DAYS` | Validade do token de atualização, em dias. |
+| `POSTGRES_USER` | Usuário do PostgreSQL. |
+| `POSTGRES_PASSWORD` | Senha do usuário do PostgreSQL. |
+| `POSTGRES_SERVER` | Host ou endereço do servidor PostgreSQL. |
+| `POSTGRES_PORT` | Porta do PostgreSQL. |
+| `POSTGRES_DB` | Nome do banco de dados PostgreSQL. |
+| `REDIS_HOST` | Host ou endereço do servidor Redis. |
+| `REDIS_PORT` | Porta do Redis. |
+| `REDIS_DB` | Índice do banco Redis usado pela aplicação. |
+| `REDIS_PASSWORD` | Senha do Redis, se necessária. |
+| `CELERY_BROKER_URL` | URL de conexão do broker do Celery. |
+| `CELERY_RESULT_BACKEND` | URL de conexão do backend de resultados do Celery. |
 
 ## Migrações de banco de dados
 
