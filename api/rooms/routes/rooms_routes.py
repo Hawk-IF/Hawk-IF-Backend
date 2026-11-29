@@ -63,7 +63,7 @@ def get_rooms(
     return repository.get_all(
         campus_id=user.campus_id,
         limit=filters.limit,
-        skip=filters.offset
+        offset=filters.offset
     )
 
 @router.get(

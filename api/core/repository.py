@@ -25,9 +25,13 @@ class ReadRepository(Generic[ModelType]):
         clauses = []
         
         for field , value in filters.items():
-            for model in self.extra_models:
-                if hasattr(model , field):
-                    clauses.append(getattr(model , field) == value)
+            if self.extra_models:
+                for model in self.extra_models:
+                    if hasattr(model , field):
+                        clauses.append(getattr(model , field) == value)
+            else:
+                clauses.append(getattr(self.model , field) == value)
+                
         
         return clauses
         
@@ -50,8 +54,8 @@ class ReadRepository(Generic[ModelType]):
     def get_by_id(self, id: UUID) -> ModelType:
         return self.get_or_404(id=id)
     
-    def get_all(self ,limit : int = 10 , skip : int = 0 , **filters) -> list[ModelType]:
-        query = self._select_or_filter(**filters).offset(skip).limit(limit)
+    def get_all(self ,limit : int = 10 , offset : int = 0 , **filters) -> list[ModelType]:
+        query = self._select_or_filter(**filters).offset(offset).limit(limit)
         return self.session.exec(query).all()
     
     def exists_by(self , **filters)->bool:

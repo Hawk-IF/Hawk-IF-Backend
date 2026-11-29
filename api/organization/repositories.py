@@ -8,7 +8,7 @@ from api.core.repository import BaseRepository
 class CampusRepository(BaseRepository[Campus]):
     def __init__(self, session: Session):
         super().__init__(Campus, session)
-
+        
 class FloorRepository(BaseRepository[Floor]):
     def __init__(self, session: Session):
         super().__init__(Floor, session , [Section])

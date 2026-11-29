@@ -30,9 +30,9 @@ def create_campus(data: CampusCreate, repository: campus_repository_dep) -> Camp
     response_model=list[CampusRead],
 )
 def get_campuses(repository: campus_repository_dep , filters : CampusFilter = Query()) -> list[Campus]:
+    filter_select = filters.model_dump(exclude_unset=True)
     return repository.get_all(
-        skip=filters.offset,
-        limit=filters.limit
+        **filter_select,
     )
 
 @router.get(

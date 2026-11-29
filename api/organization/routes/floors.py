@@ -31,7 +31,7 @@ def create_floor(data: FloorCreate, repository: floor_repository_dep , section_r
 def get_floors(repository: floor_repository_dep , user : user_dep ,filters : FloorFilter = Query()) -> list[Floor]:
     return repository.get_all(
         campus_id=user.campus_id,
-        skip=filters.offset,
+        offset=filters.offset,
         limit=filters.limit,
     )
 

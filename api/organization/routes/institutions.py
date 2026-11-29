@@ -36,7 +36,7 @@ def get_institutions(
     
     return repository.get_all(
         limit=filters.limit,
-        skip=filters.offset
+        offset=filters.offset
     )
 
 @router.get(

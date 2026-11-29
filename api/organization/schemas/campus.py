@@ -42,4 +42,6 @@ class CampusRead(BaseSystemSchema):
     institution_id: UUID
 
 class CampusFilter(PaginationSchema):
-    pass
+    institution_id : UUID | None = Field(
+        default=None
+    )
