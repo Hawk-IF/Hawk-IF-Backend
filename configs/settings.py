@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: Literal["development", "production"]
     DEBUG: bool
     SECRET_KEY: str
+    CORS_ALLOWED_ORIGINS: list[str] = []
 
     # Autenticação JWT
     JWT_SECRET_KEY: str
