@@ -1,6 +1,8 @@
 from pydantic import BaseModel , Field , EmailStr
+from uuid import UUID
 
 from core.schemas import BaseSystemSchema
+from core.constants import MEDIUM_CHAR_SIZE , LONG_CHAR_SIZE
 
 class GroupSchema(BaseModel):
     name : str
@@ -16,10 +18,29 @@ class UserDetailsSchema(BaseSystemSchema):
     photo_url : None | str = Field(
         default=None,
     )
-    registration : str
+    registration : str | None
     email : EmailStr
     
     groups : list[GroupSchema]
+    
+class RegisterUserSchema(
+    BaseModel
+):
+    name : str = Field(
+        min_length=1,
+        max_length=MEDIUM_CHAR_SIZE,
+    )
+    
+    email : EmailStr
+    
+    password : str = Field(
+        min_length=1,
+        max_length=LONG_CHAR_SIZE
+    )
+    
+    campus_id : UUID
+    
+    
     
 class SimpleUserInfos(BaseModel):
     name : str

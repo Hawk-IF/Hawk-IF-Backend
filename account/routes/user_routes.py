@@ -1,7 +1,12 @@
 from fastapi.routing import APIRouter
+from fastapi import Response
 
-from account.schemas.user_schemas import GroupSchema , UserDetailsSchema
-from account.deps import user_dep
+from account.schemas.user_schemas import GroupSchema , UserDetailsSchema , RegisterUserSchema , SimpleUserInfos
+from account.deps import user_dep , user_repository_dep  , group_repository_dep
+from account.security import get_password_hash , system_password_hash
+from account.models import User
+from account.groups import SystemGroups
+from account.security import set_tokens,create_access_token , create_refresh_token
 
 router = APIRouter(
     prefix="/account",
@@ -20,4 +25,38 @@ def get_user_groups(user : user_dep):
     response_model=UserDetailsSchema
 )
 async def get_my_infos(user : user_dep):
+    return user
+
+@router.post(
+    "/register/",
+    response_model=SimpleUserInfos,
+    status_code=201
+)
+def register_user(
+    data : RegisterUserSchema,
+    repository : user_repository_dep,
+    group_repository : group_repository_dep,
+    response : Response,
+):
+    data_dict = data.model_dump()
+    password = get_password_hash(
+        data_dict.pop("password"),
+        system_password_hash
+    )
+    
+    group = group_repository.get_first(
+        name=SystemGroups.VISITOR.value
+    )
+    
+    user = repository.create(
+        User(
+            **data_dict,
+            password=password,
+            groups=[group]
+        )
+    )
+    
+    access_token = create_access_token(user)
+    refresh_token = create_refresh_token(user)
+    set_tokens(response , access_token , refresh_token)
     return user

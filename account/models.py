@@ -30,8 +30,9 @@ class User(BaseModel, table=True):
 
     name: str = Field(nullable=False, max_length=LONG_CHAR_SIZE)
     photo_url: Optional[str] = Field(default=None, sa_column=Column(sa.Text))
-    registration: str = Field(nullable=False, unique=True, max_length=REGISTRATION_CHAR_SIZE)
+    registration: str = Field(nullable=True, unique=True, max_length=REGISTRATION_CHAR_SIZE)
     email: str = Field(nullable=False, unique=True, max_length=LONG_CHAR_SIZE)
+    password : str = Field(sa_column=Column(sa.Text,nullable=True))
     last_login: Optional[datetime] = Field(default=None)
     is_staff: bool = Field(default=False, nullable=False)
     

@@ -74,13 +74,13 @@ def verify_token(token) -> TokenData:
     
     return TokenData(**payload)
     
-def get_access_token_by_refresh(refresh_token : str):
+def get_access_token_by_refresh(refresh_token : str , repository : UserRepository):
     payload = valid_token(refresh_token)
     sub = payload.get("sub")
     if payload.get("type") != "refresh":
         raise credentials_exception
     
-    return create_access_token(User(id=sub))
+    return create_access_token(repository.get_by_id(sub))
 
 def get_current_user(token: str, repository : UserRepository):
     data = verify_token(token)

@@ -18,7 +18,8 @@ class UserAdmin(ModelView, model=User):
     column_sortable_list = [User.name, User.created_at]
     
     def details_query(self, request):
-        return select(self.model).options(selectinload(self.model.campus).selectinload(Campus.institution))
+        query = super().details_query(request)
+        return query.options(selectinload(self.model.campus).selectinload(Campus.institution))
 
 
 class GroupAdmin(ModelView, model=Group):

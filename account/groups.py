@@ -6,3 +6,4 @@ class SystemGroups(Enum):
     COORDINATOR_GROUP="coordinator"
     COADS_GROUP="coads"
     STUDENT_GROUP="student"
+    VISITOR = "visitor"

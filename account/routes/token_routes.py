@@ -27,9 +27,9 @@ def verify_access_token(request : Request):
     "/refresh/",
     status_code=204
 )
-def refresh_user_access_token(request : Request,response :Response):
+def refresh_user_access_token(request : Request,response :Response , repository : user_repository_dep):
     refresh_token = request.cookies.get("refresh_token")
-    access_token = get_access_token_by_refresh(refresh_token)
+    access_token = get_access_token_by_refresh(refresh_token , repository)
     set_tokens(response,access_token=access_token)
 
 @router.post(
