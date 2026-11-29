@@ -1,12 +1,31 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from uvicorn import run
+from sqladmin import Admin
+from sqlmodel import Session
+from sqlalchemy.exc import IntegrityError
 
 from configs.settings import settings
+from configs.setup import setup
+from configs.database import engine
+from configs.err_handler import global_integrity_error_handler
+
+from account.admin import register_account_admin 
+from organization.admin import register_organization_admin
+from rooms.admin import register_rooms_admin
+
+from account import routes as AccountRouting
+from organization import routes as OrganizationRouting
+from rooms import routes as RoomsRouting
 
 @asynccontextmanager
 async def lifespan(app : FastAPI):
+    session = Session(engine)
+    
+    setup(session)
     yield
+    
+    session.close()
 
 app = FastAPI(
     debug=settings.DEBUG,
@@ -16,10 +35,25 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+admin = Admin(app, engine)
+
+register_account_admin(admin)
+register_organization_admin(admin)
+register_rooms_admin(admin)
+
+app.include_router(AccountRouting.router)
+app.include_router(OrganizationRouting.router)
+app.include_router(RoomsRouting.router)
+
+app.add_exception_handler(IntegrityError,global_integrity_error_handler)
+
 if __name__ == "__main__" and settings.ENVIRONMENT == "development":
+    
     run(
         "main:app",
         port=8000,
         reload=True,
-        workers=1
+        workers=1,
+        timeout_graceful_shutdown=5
     )
+    

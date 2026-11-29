@@ -43,3 +43,18 @@ com o uv use:
 ```bash
 uv run main.py
 ```
+
+## Migrações de banco de dados
+
+As alterações no banco são gerenciadas pelo Alembic.
+
+```bash
+# criar uma nova revisão a partir das alterações nos modelos
+uv run alembic revision --autogenerate -m "descricao da alteracao"
+
+# aplicar todas as migrações pendentes
+uv run alembic upgrade head
+
+# verificar o estado atual
+uv run alembic current
+```

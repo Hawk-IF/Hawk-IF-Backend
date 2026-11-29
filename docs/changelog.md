@@ -5,9 +5,21 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado (Added)
+- Documentação do sistema de autenticação, grupos e matriz de permissões em `docs/permissions.md`.
+- Assinaturas das rotas CRUD de salas e dispositivos em `rooms/routes`, com repositórios, dependências e schemas associados ao prefixo `/rooms`.
+- As quantidades dos dados de mock passaram a seguir a hierarquia: campi por instituição, seções por campus, andares por seção, usuários por campus, salas por andar e dispositivos por sala.
+- Dados de mock para os modelos `Room` e `Device`, distribuídos entre andares e salas existentes ou criados pelo comando.
+- Comando interativo `uv run commands/create_mocks.py` para popular os modelos com dados de teste relacionados. Usuários de mock recebem de um a dois grupos já definidos em `SystemGroups`; o comando não cria grupos. Documentação em `docs/commands/create-mocks.md`.
+- Testes automatizados de CRUD para rotas de seções, incluindo validações de campos, chaves estrangeiras, unicidade composta e limite padrão da listagem.
+- Sistema de migrações de banco de dados com Alembic, incluindo configuração integrada aos modelos SQLModel e documentação dos comandos de uso.
+
 ## [0.1.0] - 2026-11-14
 
 ### Adicionado (Added)
+- **CRUD de organização:** Endpoints para instituições, campi, seções e andares, com schemas, repositórios e dependências dedicadas.
 - **Configurações e Variáveis de Ambiente (`/configs/settings.py` & `.env.example`):** Implementação do gerenciamento de configurações com `pydantic-settings` (validando ambiente, debug, chaves secretas, JWT, PostgreSQL/SQLModel, Redis e Celery) e disponibilização do template `.env.example` para configuração local.
 - **Ponto de Entrada (`main.py`):** Criação do arquivo principal de inicialização da aplicação FastAPI.
 - **Gerenciamento de Dependências e Ambiente (`.python-version`, `pyproject.toml`, `uv.lock`):** Fixação da versão do Python, definição das dependências do projeto e travamento determinístico de pacotes utilizando o gerenciador `uv`.

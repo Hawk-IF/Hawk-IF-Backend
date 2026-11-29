@@ -5,14 +5,26 @@ description = "hawk IFRN backend"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.17.2",
     "fastapi>=0.162.7",
+    "pika>=1.5.0",
+    "psycopg>=3.3.9",
+    "psycopg2-binary>=2.9.13",
+    "pwdlib[bcrypt]>=0.4.0",
     "pydantic-settings>=2.16.3",
+    "pydantic[email]>=2.14.3",
+    "pyjwt>=2.15.1",
+    "redis>=8.1.0",
+    "sqladmin>=0.32.0",
+    "sqlalchemy[asyncio]>=2.1.8",
+    "sqlmodel>=0.0.50",
     "uvicorn>=0.54.0",
 ]
 
 [dependency-groups]
 dev = [
     "faker>=40.39.0",
+    "httpx>=0.28.1",
     "import-linter>=2.15",
     "pytest>=9.1.1",
 ]
