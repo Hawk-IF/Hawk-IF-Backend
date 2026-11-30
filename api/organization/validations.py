@@ -1,11 +1,12 @@
-from fastapi import HTTPException
 from uuid import UUID
 
-from api.account.models import User
+from fastapi import HTTPException
 
-from api.organization.repositories import SectionRepository , FloorRepository
+from api.account.models import User
 from api.organization.models import Section
-from api.organization.schemas import FloorCreate , FloorUpdate
+from api.organization.repositories import FloorRepository, SectionRepository
+from api.organization.schemas import FloorCreate, FloorUpdate
+
 
 def valid_section_and_user_campus(section : Section , user : User , message : str):
     if section.campus_id != user.campus_id:    

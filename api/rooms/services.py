@@ -1,9 +1,8 @@
-from uuid import UUID
 from json import dumps
-
-from api.rooms.repositories import RoomRepository
+from uuid import UUID
 
 from api.core.event_bus import DeferredEventPublisher, EventChannels
+from api.rooms.repositories import RoomRepository
 
 
 def update_room_status(

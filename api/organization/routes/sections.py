@@ -1,17 +1,15 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Response, status , Depends , HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 
+from api.account.decorators import require_groups
+from api.account.deps import user_dep
+from api.account.groups import SystemGroups
+from api.account.models import User
+from api.core.utils import valid_updated_data
 from api.organization.deps import section_repository_dep
 from api.organization.models import Section
 from api.organization.schemas import SectionCreate, SectionRead, SectionUpdate
-
-from api.core.utils import valid_updated_data
-
-from api.account.decorators import require_groups
-from api.account.groups import SystemGroups
-from api.account.deps import user_dep
-from api.account.models import User
 
 router = APIRouter(tags=["Sections"])
 

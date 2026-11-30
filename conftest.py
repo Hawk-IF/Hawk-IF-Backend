@@ -1,13 +1,11 @@
 import pytest
-from fastapi.testclient import TestClient
-from sqlmodel import SQLModel, Session, create_engine
-from sqlmodel.pool import StaticPool
 from faker import Faker
-
-from configs.database import get_session
+from fastapi.testclient import TestClient
+from sqlmodel import Session, SQLModel, create_engine
+from sqlmodel.pool import StaticPool
 
 from api.core.tests.utils import CreateDataUtil
-
+from configs.database import get_session
 from main import app
 
 sqlite_url = "sqlite:///:memory:"

@@ -1,7 +1,9 @@
-from sqlalchemy import event
 from enum import Enum
 
+from sqlalchemy import event
+
 from api.rooms.models import Room
+
 
 @event.listens_for(Room, "before_insert")
 @event.listens_for(Room, "before_update")

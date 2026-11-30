@@ -1,11 +1,11 @@
 import uuid
-from typing import List
-from sqlmodel import Field, Relationship
-from sqlalchemy import UniqueConstraint
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
+from sqlalchemy import UniqueConstraint
+from sqlmodel import Field, Relationship
+
+from api.core.constants import MEDIUM_CHAR_SIZE, SHORT_CHAR_SIZE
 from api.core.models import BaseModel
-from api.core.constants import MEDIUM_CHAR_SIZE , SHORT_CHAR_SIZE
 
 if TYPE_CHECKING:
     from api.account.models import User

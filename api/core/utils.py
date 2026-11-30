@@ -1,5 +1,6 @@
-from pydantic import BaseModel
 from fastapi import HTTPException
+from pydantic import BaseModel
+
 
 def valid_updated_data(data : BaseModel):
     not_none_data = data.model_dump(exclude_unset=True)

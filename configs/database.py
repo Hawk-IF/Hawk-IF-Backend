@@ -1,6 +1,7 @@
-from sqlmodel import create_engine , Session
-from fastapi import Depends
 from typing import Annotated
+
+from fastapi import Depends
+from sqlmodel import Session, create_engine
 
 from configs.settings import settings
 

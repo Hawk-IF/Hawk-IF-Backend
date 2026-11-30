@@ -1,12 +1,12 @@
-from uuid import UUID
 from datetime import datetime
-from typing import Optional
-from sqlmodel import Field, Column , UniqueConstraint , Relationship
-import sqlalchemy as sa
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
+from uuid import UUID
 
+import sqlalchemy as sa
+from sqlmodel import Column, Field, Relationship, UniqueConstraint
+
+from api.core.constants import LONG_CHAR_SIZE, REGISTRATION_CHAR_SIZE, SHORT_CHAR_SIZE
 from api.core.models import BaseModel
-from api.core.constants import LONG_CHAR_SIZE , SHORT_CHAR_SIZE , REGISTRATION_CHAR_SIZE
 
 if TYPE_CHECKING:
     from api.organization.models import Campus

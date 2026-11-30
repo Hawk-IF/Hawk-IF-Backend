@@ -1,5 +1,7 @@
 import re
+
 from fastapi import status
+
 
 def _extract_postgres_error(orig: Exception) -> tuple[int, str] | None:
     """Inspeciona os metadados estruturados (diag) do PostgreSQL."""

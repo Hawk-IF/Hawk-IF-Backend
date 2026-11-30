@@ -1,18 +1,18 @@
-from pwdlib.hashers.bcrypt import BcryptHasher
-from pwdlib.hashers.base import HasherProtocol
+from datetime import datetime, timedelta, timezone
+from typing import Literal
+
+from fastapi import Response
 from fastapi.exceptions import HTTPException
 from fastapi.security.oauth2 import OAuth2PasswordBearer
-from fastapi import Response
-from datetime import timedelta , datetime , timezone
-from jwt import encode , decode , InvalidTokenError
-
-from api.account.schemas.account_schemas import TokenData
+from jwt import InvalidTokenError, decode, encode
+from pwdlib.hashers.base import HasherProtocol
+from pwdlib.hashers.bcrypt import BcryptHasher
 
 from api.account.models import User
-from configs.settings import settings
 from api.account.repositories import UserRepository
-
+from api.account.schemas.account_schemas import TokenData
 from api.core.environments import get_environment_is_equal
+from configs.settings import settings
 
 system_password_hash = BcryptHasher()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="account/login/")
@@ -61,8 +61,7 @@ def create_refresh_token(user: User):
 def valid_token(token):
     try:
         return decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
-    except InvalidTokenError as e:
-        print(e)
+    except InvalidTokenError:
         raise credentials_exception
 
 def verify_token(token) -> TokenData:
@@ -89,7 +88,7 @@ def get_current_user(token: str, repository : UserRepository):
 
 def set_tokens(response : Response , access_token : str | None = None , refresh_token : str | None = None ):
     is_production = get_environment_is_equal("production")
-    same_site = "none"
+    same_site: Literal["none"] = "none"
     
     
     if access_token:

@@ -1,8 +1,9 @@
-from typing import Generic, Type, TypeVar, Optional, Tuple, Any
+from typing import Any, Generic, Optional, Tuple, Type, TypeVar
 from uuid import UUID
-from sqlmodel import SQLModel, Session, select, update , delete
-from sqlalchemy import or_ 
+
 from fastapi import HTTPException, status
+from sqlalchemy import or_
+from sqlmodel import Session, SQLModel, delete, select, update
 
 ModelType = TypeVar("ModelType", bound=SQLModel)
 
@@ -51,7 +52,7 @@ class ReadRepository(Generic[ModelType]):
             
         return result
 
-    def get_by_id(self, id: UUID) -> ModelType:
+    def get_by_id(self, id: UUID , *args, **kwargs) -> ModelType:
         return self.get_or_404(id=id)
     
     def get_all(self ,limit : int = 10 , offset : int = 0 , **filters) -> list[ModelType]:

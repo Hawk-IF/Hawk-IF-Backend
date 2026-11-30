@@ -6,11 +6,11 @@ from api.rooms.schemas.device import (
 )
 from api.rooms.schemas.room import (
     RoomCreate,
+    RoomDetail,
     RoomFilter,
     RoomRead,
-    RoomUpdate,
     RoomStatusQuantity,
-    RoomDetail,
+    RoomUpdate,
 )
 
 __all__ = [

@@ -1,10 +1,11 @@
-from sqlmodel import Session , select , func
 from uuid import UUID
 
-from api.core.repository import BaseRepository
-from api.rooms.models import Device, Room
+from sqlalchemy.orm import selectinload
+from sqlmodel import Session, func, select
 
-from api.organization.models import Section , Floor
+from api.core.repository import BaseRepository
+from api.organization.models import Floor, Section
+from api.rooms.models import Device, Room
 
 
 class RoomRepository(BaseRepository[Room]):
@@ -14,7 +15,7 @@ class RoomRepository(BaseRepository[Room]):
     def base_select(self):
         return select(self.model).join(self.model.floor).join(Floor.section) 
     
-    def get_by_id(self, id , campus_id : UUID):
+    def get_by_id(self, id , campus_id : UUID)->Room:
         query = self.base_select().where(self.model.id == id , Section.campus_id == campus_id)
         result = self.session.exec(query).first()
         

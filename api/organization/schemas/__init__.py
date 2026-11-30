@@ -1,10 +1,20 @@
-from api.organization.schemas.campus import CampusCreate, CampusRead, CampusUpdate , CampusFilter
-from api.organization.schemas.floor import FloorCreate, FloorRead, FloorUpdate , FloorFilter
+from api.organization.schemas.campus import (
+    CampusCreate,
+    CampusFilter,
+    CampusRead,
+    CampusUpdate,
+)
+from api.organization.schemas.floor import (
+    FloorCreate,
+    FloorFilter,
+    FloorRead,
+    FloorUpdate,
+)
 from api.organization.schemas.institution import (
+    FilterInstitution,
     InstitutionCreate,
     InstitutionRead,
     InstitutionUpdate,
-    FilterInstitution
 )
 from api.organization.schemas.section import SectionCreate, SectionRead, SectionUpdate
 

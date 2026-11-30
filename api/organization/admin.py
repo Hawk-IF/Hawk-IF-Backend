@@ -1,7 +1,8 @@
 from sqladmin import ModelView
-from sqlmodel import select
 from sqlalchemy.orm import selectinload
-from api.organization.models import Institution, Campus, Section, Floor
+from sqlmodel import select
+
+from api.organization.models import Campus, Floor, Institution, Section
 
 category = "Organization"
 

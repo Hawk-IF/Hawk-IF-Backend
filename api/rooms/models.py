@@ -1,12 +1,12 @@
 import uuid
 from typing import TYPE_CHECKING, Optional
-from sqlalchemy import UniqueConstraint , Text , Column
+
+from sqlalchemy import Column, Text, UniqueConstraint
 from sqlmodel import Field, Relationship
 
-from api.rooms.enums import RoomsStatus,RoomsTypes,DevicesTypes
-
+from api.core.constants import IP_SIZE, MASK_SIZE, MEDIUM_CHAR_SIZE
 from api.core.models import BaseModel
-from api.core.constants import MEDIUM_CHAR_SIZE , IP_SIZE , MASK_SIZE
+from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 
 if TYPE_CHECKING:
     from api.organization.models import Floor

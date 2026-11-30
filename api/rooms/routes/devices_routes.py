@@ -1,21 +1,17 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Query, Response, status , Depends
+from fastapi import APIRouter, Depends, Query, Response, status
 
-from api.rooms.deps import device_repository_dep
+from api.account.decorators import require_groups
+from api.account.groups import SystemGroups
+from api.account.models import User
+from api.rooms.deps import device_repository_dep, room_repository_dep
 from api.rooms.schemas import (
     DeviceCreate,
     DeviceFilter,
     DeviceRead,
     DeviceUpdate,
 )
-
-
-from api.account.models import User
-from api.account.decorators import require_groups
-from api.account.groups import SystemGroups
-
-from api.rooms.deps import room_repository_dep
 
 router = APIRouter(tags=["Devices"])
 

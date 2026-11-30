@@ -4,9 +4,7 @@ from pydantic import BaseModel, Field
 
 from api.core.constants import MEDIUM_CHAR_SIZE
 from api.core.schemas import BaseSystemSchema, PaginationSchema
-
 from api.organization.schemas.floor import SimpleFloorSectionSchema
-
 from api.rooms.enums import RoomsStatus, RoomsTypes
 
 

@@ -1,0 +1,42 @@
+exclude: >-
+  (^|/)(tests?|[^/]*_tests)(/|$)|
+  (^|/)(test_.*|.*_tests)\.py$|
+  (^|/)conftest\.py$
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff linter
+        entry: uv run --no-sync ruff check
+        language: system
+        types: [python]
+        args: ["--fix"]
+
+      - id: ruff-imports
+        name: Padronização de imports (Ruff/isort)
+        entry: uv run --no-sync ruff check --select I --fix
+        language: system
+        types: [python]
+
+      - id: mypy
+        name: Verificação de tipos (mypy)
+        entry: uv run --no-sync mypy --explicit-package-bases --follow-imports=silent
+        language: system
+        types: [python]
+        stages: [manual]
+
+      - id: pytest
+        name: Testes (execução manual)
+        entry: uv run --no-sync python -m pytest
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+    - id: debug-statements
+      name: Debug analytic 
+      

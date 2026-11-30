@@ -1,9 +1,13 @@
-from fastapi import Depends
+import logging
 from typing import Annotated
 
+from fastapi import Depends
 from redis.asyncio import Redis
 
 from configs.settings import settings
+
+logger = logging.getLogger(__name__)
+
 
 class RedisClient:
     def __init__(self , connection_url: str = settings.REDIS_URL):
@@ -29,9 +33,9 @@ async def get_redis_client():
     try:
         redis.connect()
         yield redis
-    except Exception as e:
-        print(e)
-        raise e
+    except Exception:
+        logger.exception("Erro ao obter cliente Redis")
+        raise
     finally:
         await redis.close()
         

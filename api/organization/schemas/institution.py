@@ -1,10 +1,10 @@
-from pydantic import BaseModel , Field
 from typing import Optional
 
-from api.core.schemas import BaseSystemSchema
+from pydantic import BaseModel, Field
 
-from api.core.constants import MEDIUM_CHAR_SIZE , SHORT_CHAR_SIZE
-from api.core.schemas import PaginationSchema
+from api.core.constants import MEDIUM_CHAR_SIZE, SHORT_CHAR_SIZE
+from api.core.schemas import BaseSystemSchema, PaginationSchema
+
 
 class InstitutionCreate(BaseModel):
     name: str = Field(

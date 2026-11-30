@@ -1,4 +1,6 @@
 from enum import Enum
+
+
 class SystemGroups(Enum):
     
     INSTITUTION_COORDINATOR = "institution_coordinator"

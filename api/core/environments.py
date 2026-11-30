@@ -1,9 +1,11 @@
-from functools import wraps
 import inspect
-from fastapi import HTTPException, status
+from functools import wraps
 from typing import Literal
 
+from fastapi import HTTPException, status
+
 from configs.settings import settings
+
 
 def get_environment_is_equal(environments : Literal["development", "production"]):
     return settings.ENVIRONMENT in environments

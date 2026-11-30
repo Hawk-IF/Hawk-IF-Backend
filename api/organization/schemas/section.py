@@ -1,9 +1,9 @@
 from uuid import UUID
 
-from pydantic import BaseModel , Field
+from pydantic import BaseModel, Field
 
-from api.core.schemas import BaseSystemSchema
 from api.core.constants import MEDIUM_CHAR_SIZE
+from api.core.schemas import BaseSystemSchema
 
 
 class SectionCreate(BaseModel):

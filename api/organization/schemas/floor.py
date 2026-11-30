@@ -1,8 +1,8 @@
 from uuid import UUID
 
-from pydantic import BaseModel , Field
+from pydantic import BaseModel, Field
 
-from api.core.schemas import BaseSystemSchema , PaginationSchema
+from api.core.schemas import BaseSystemSchema, PaginationSchema
 
 
 class FloorCreate(BaseModel):

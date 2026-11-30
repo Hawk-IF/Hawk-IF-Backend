@@ -1,16 +1,18 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Response, status , Query
-
-
-from api.organization.deps import institution_repository_dep
-from api.organization.models import Institution
-from api.organization.schemas import InstitutionCreate, InstitutionRead, InstitutionUpdate , FilterInstitution
-
-from api.core.utils import valid_updated_data
+from fastapi import APIRouter, Query, Response, status
 
 from api.account.decorators import require_groups
 from api.account.groups import SystemGroups
+from api.core.utils import valid_updated_data
+from api.organization.deps import institution_repository_dep
+from api.organization.models import Institution
+from api.organization.schemas import (
+    FilterInstitution,
+    InstitutionCreate,
+    InstitutionRead,
+    InstitutionUpdate,
+)
 
 router = APIRouter(tags=["institutions"])
 

@@ -8,6 +8,9 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ## [Não lançado]
 
 ### Adicionado (Added)
+- Hooks de pre-commit para lint com Ruff, padronização de imports e verificação de tipos com mypy; testes ficam fora da execução padrão e podem ser executados manualmente pelo hook opcional.
+- Tabela de referência das variáveis de ambiente e resumo das seções do README e da documentação em `/docs`.
+- Configuração do CORS com origens permitidas definidas em `CORS_ALLOWED_ORIGINS`, carregadas por `configs.settings`.
 - Documentação do sistema de autenticação, grupos e matriz de permissões em `docs/permissions.md`.
 - Assinaturas das rotas CRUD de salas e dispositivos em `rooms/routes`, com repositórios, dependências e schemas associados ao prefixo `/rooms`.
 - As quantidades dos dados de mock passaram a seguir a hierarquia: campi por instituição, seções por campus, andares por seção, usuários por campus, salas por andar e dispositivos por sala.

@@ -1,10 +1,12 @@
 import uuid
 from datetime import datetime
 from typing import Optional
-from sqlmodel import SQLModel, Field
+
 import sqlalchemy as sa
+from sqlmodel import Field, SQLModel
 
 from api.core.datetime import get_datetime_now
+
 
 class BaseModel(SQLModel):
     id: uuid.UUID = Field(
@@ -25,3 +27,5 @@ class BaseModel(SQLModel):
     
     created_by: Optional[uuid.UUID] = Field(default=None, nullable=True)
     updated_by: Optional[uuid.UUID] = Field(default=None, nullable=True)
+    
+    

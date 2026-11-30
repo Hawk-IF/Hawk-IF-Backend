@@ -1,33 +1,37 @@
-from uuid import UUID
 from json import loads
-from fastapi import APIRouter, Query, Response, status , Request , Depends
-from fastapi.sse import EventSourceResponse
 from time import sleep
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Query, Request, Response, status
+from fastapi.sse import EventSourceResponse
 from sqlmodel import Session
 
-from configs.database import engine
-
-from api.rooms.deps import room_repository_dep
-from api.rooms.schemas import RoomCreate, RoomFilter, RoomRead , RoomDetail, RoomUpdate , RoomStatusQuantity
-from api.rooms.repositories import RoomRepository
-from api.rooms.validations import validate_room_creation , validate_update_room
-from api.rooms.models import Room
-from api.rooms.services import update_room_status
-
-from api.organization.deps import floor_repository_dep
-
-from api.account.groups import SystemGroups
 from api.account.decorators import require_groups
-from api.account.models import User
 from api.account.deps import user_dep
-
-from api.core.utils import valid_updated_data
+from api.account.groups import SystemGroups
+from api.account.models import User
 from api.core.deps import event_bus_dep
 from api.core.event_bus import (
     DeferredEventPublisher,
     EventChannels,
     publish_events_after_success,
 )
+from api.core.utils import valid_updated_data
+from api.organization.deps import floor_repository_dep
+from api.rooms.deps import room_repository_dep
+from api.rooms.models import Room
+from api.rooms.repositories import RoomRepository
+from api.rooms.schemas import (
+    RoomCreate,
+    RoomDetail,
+    RoomFilter,
+    RoomRead,
+    RoomStatusQuantity,
+    RoomUpdate,
+)
+from api.rooms.services import update_room_status
+from api.rooms.validations import validate_room_creation, validate_update_room
+from configs.database import engine
 
 router = APIRouter(tags=["Rooms"])
 
@@ -60,10 +64,10 @@ def get_rooms(
     user : user_dep,
     filters: RoomFilter = Query(),
 ) -> list[RoomRead]:
+    filters_selected = filters.model_dump(exclude_unset=True) 
     return repository.get_all(
+        **filters_selected,
         campus_id=user.campus_id,
-        limit=filters.limit,
-        offset=filters.offset
     )
 
 @router.get(

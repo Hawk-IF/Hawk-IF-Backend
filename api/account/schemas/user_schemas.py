@@ -1,8 +1,10 @@
-from pydantic import BaseModel , Field , EmailStr
 from uuid import UUID
 
+from pydantic import BaseModel, EmailStr, Field
+
+from api.core.constants import LONG_CHAR_SIZE, MEDIUM_CHAR_SIZE
 from api.core.schemas import BaseSystemSchema
-from api.core.constants import MEDIUM_CHAR_SIZE , LONG_CHAR_SIZE
+
 
 class GroupSchema(BaseModel):
     name : str

@@ -1,11 +1,12 @@
-from fastapi import Depends , Request
 from typing import Annotated
 
+from fastapi import Depends, Request
+
+from api.account.models import User
+from api.account.repositories import GroupRepository, UserRepository
+from api.account.security import get_current_user
 from configs.database import session_dep
 
-from api.account.repositories import UserRepository , GroupRepository
-from api.account.models import User
-from api.account.security import get_current_user
 
 def user_repository_factory(session : session_dep) -> UserRepository:
     return UserRepository(session)

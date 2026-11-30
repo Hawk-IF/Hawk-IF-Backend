@@ -1,9 +1,9 @@
 from sqladmin import ModelView
+from sqlalchemy.orm import defaultload, joinedload
 from sqlmodel import select
-from sqlalchemy.orm import joinedload , defaultload
 
-from api.rooms.models import Room , Device
-from api.organization.models import Floor , Section , Campus
+from api.organization.models import Campus, Floor, Section
+from api.rooms.models import Device, Room
 
 category = "Rooms"
 

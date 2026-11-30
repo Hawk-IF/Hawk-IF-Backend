@@ -1,16 +1,13 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-from sqlmodel import SQLModel
-
 from alembic import context
-from configs.settings import settings
+from sqlalchemy import engine_from_config, pool
+from sqlmodel import SQLModel
 
 from api.account import models as account_models  # noqa: F401
 from api.organization import models as organization_models  # noqa: F401
 from api.rooms import models as rooms_models  # noqa: F401
-from api.rooms import models as rooms_models
+from configs.settings import settings
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

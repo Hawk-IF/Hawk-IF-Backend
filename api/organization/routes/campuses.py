@@ -1,15 +1,18 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Response, status , Query , Depends
+from fastapi import APIRouter, Depends, Query, Response, status
 
+from api.account.decorators import require_groups
+from api.account.groups import SystemGroups
+from api.core.utils import valid_updated_data
 from api.organization.deps import campus_repository_dep
 from api.organization.models import Campus
-from api.organization.schemas import CampusCreate, CampusRead, CampusUpdate , CampusFilter
-
-from api.account.groups import SystemGroups
-from api.account.decorators import require_groups
-
-from api.core.utils import valid_updated_data
+from api.organization.schemas import (
+    CampusCreate,
+    CampusFilter,
+    CampusRead,
+    CampusUpdate,
+)
 
 router = APIRouter(tags=["Campuses"])
 

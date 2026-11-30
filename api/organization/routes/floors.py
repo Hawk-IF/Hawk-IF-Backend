@@ -1,18 +1,16 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Response, status , Query , Depends
-
-from api.organization.deps import floor_repository_dep , section_repository_dep
-from api.organization.models import Floor , Section
-from api.organization.schemas import FloorCreate, FloorRead, FloorUpdate , FloorFilter
-from api.organization.validations import validate_floor_creation , validate_update_floor
-
-from api.core.utils import valid_updated_data
+from fastapi import APIRouter, Depends, Query, Response, status
 
 from api.account.decorators import require_groups
-from api.account.groups import SystemGroups 
-from api.account.models import User
 from api.account.deps import user_dep
+from api.account.groups import SystemGroups
+from api.account.models import User
+from api.core.utils import valid_updated_data
+from api.organization.deps import floor_repository_dep, section_repository_dep
+from api.organization.models import Floor, Section
+from api.organization.schemas import FloorCreate, FloorFilter, FloorRead, FloorUpdate
+from api.organization.validations import validate_floor_creation, validate_update_floor
 
 router = APIRouter(tags=["Floors"])
 

@@ -1,12 +1,17 @@
+from fastapi import Request, Response
 from fastapi.routing import APIRouter
-from fastapi import Response , Request
 
-from api.core.environments import allowed_environments , get_environment_is_equal
-
+from api.account.deps import user_dep, user_repository_dep
 from api.account.schemas.account_schemas import LoginAnyUser
 from api.account.schemas.user_schemas import SimpleUserInfos
-from api.account.security import create_access_token , create_refresh_token , verify_token , set_tokens , get_access_token_by_refresh
-from api.account.deps import user_repository_dep , user_dep
+from api.account.security import (
+    create_access_token,
+    create_refresh_token,
+    get_access_token_by_refresh,
+    set_tokens,
+    verify_token,
+)
+from api.core.environments import allowed_environments, get_environment_is_equal
 
 router = APIRouter(
     prefix="/token",

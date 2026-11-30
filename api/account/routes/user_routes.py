@@ -1,12 +1,22 @@
-from fastapi.routing import APIRouter
 from fastapi import Response
+from fastapi.routing import APIRouter
 
-from api.account.schemas.user_schemas import GroupSchema , UserDetailsSchema , RegisterUserSchema , SimpleUserInfos
-from api.account.deps import user_dep , user_repository_dep  , group_repository_dep
-from api.account.security import get_password_hash , system_password_hash
-from api.account.models import User
+from api.account.deps import group_repository_dep, user_dep, user_repository_dep
 from api.account.groups import SystemGroups
-from api.account.security import set_tokens,create_access_token , create_refresh_token
+from api.account.models import User
+from api.account.schemas.user_schemas import (
+    GroupSchema,
+    RegisterUserSchema,
+    SimpleUserInfos,
+    UserDetailsSchema,
+)
+from api.account.security import (
+    create_access_token,
+    create_refresh_token,
+    get_password_hash,
+    set_tokens,
+    system_password_hash,
+)
 
 router = APIRouter(
     prefix="/account",

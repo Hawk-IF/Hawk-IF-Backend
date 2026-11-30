@@ -43,12 +43,29 @@ o pull request não poderá ser mergiado.
 ### Tests:
 devem ser rodados usando : 
 ```bash
-uv run pytest
+uv run python -m pytest
 ```
 
 ### pre-commit:
 deve ser rodado antes de cada commit, e se algum erro for encontrado corrigido,
 vc pode rodar com:
 ```bash
-pre-commit run --all-files
+uv run pre-commit install
+uv run pre-commit run
 ```
+
+Os hooks executados antes de cada commit verificam o lint com Ruff, organizam os
+imports e verificam tipos com mypy. Arquivos de testes e `conftest.py` são
+excluídos desses hooks, e os testes não são executados automaticamente durante
+o commit. O comando acima verifica os arquivos preparados para o commit;
+`uv run pre-commit run --all-files` é opcional para verificar todos os arquivos
+de produção. O Ruff bloqueia `print()` e `breakpoint()` fora de `commands/`,
+onde `print()` é usado para a saída esperada dos comandos interativos; o hook
+não remove essas chamadas automaticamente.
+
+Para executar os testes manualmente pelo pre-commit, use:
+```bash
+uv run pre-commit run pytest --hook-stage manual
+```
+
+Também é possível executar os testes diretamente com `uv run pytest`.

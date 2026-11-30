@@ -2,8 +2,8 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from configs.database import session_dep
 from api.rooms.repositories import DeviceRepository, RoomRepository
+from configs.database import session_dep
 
 
 def room_repository_factory(session: session_dep) -> RoomRepository:

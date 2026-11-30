@@ -1,10 +1,9 @@
 from sqladmin import ModelView
-from sqlmodel import select
 from sqlalchemy.orm import selectinload
+from sqlmodel import select
 
-from api.account.models import User, Group
-
-from api.organization.models import Campus , Section
+from api.account.models import Group, User
+from api.organization.models import Campus, Section
 
 category = "Account"
 

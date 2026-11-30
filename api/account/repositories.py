@@ -1,7 +1,7 @@
 from sqlmodel import Session
 
+from api.account.models import Group, User
 from api.core.repository import BaseRepository
-from api.account.models import User , Group
 
 
 class UserRepository(BaseRepository[User]):

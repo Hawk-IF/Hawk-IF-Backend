@@ -1,9 +1,9 @@
 from uuid import UUID
-from pydantic import BaseModel , Field
 
+from pydantic import BaseModel, Field
 
-from api.core.constants import MEDIUM_CHAR_SIZE , SHORT_CHAR_SIZE
-from api.core.schemas import BaseSystemSchema , PaginationSchema
+from api.core.constants import MEDIUM_CHAR_SIZE, SHORT_CHAR_SIZE
+from api.core.schemas import BaseSystemSchema, PaginationSchema
 
 
 class CampusCreate(BaseModel):

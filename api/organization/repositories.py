@@ -1,8 +1,9 @@
-from sqlmodel import Session , select
 from uuid import UUID
 
-from api.organization.models import Campus , Floor , Institution , Section
+from sqlmodel import Session, select
+
 from api.core.repository import BaseRepository
+from api.organization.models import Campus, Floor, Institution, Section
 
 
 class CampusRepository(BaseRepository[Campus]):

@@ -1,23 +1,23 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from contextlib import asynccontextmanager
-from uvicorn import run
 from sqladmin import Admin
-from sqlmodel import Session
 from sqlalchemy.exc import IntegrityError
-
-from configs.settings import settings
-from configs.setup import setup
-from configs.database import engine
-from configs.err_handler import global_integrity_error_handler
-
-from api.account.admin import register_account_admin 
-from api.organization.admin import register_organization_admin
-from api.rooms.admin import register_rooms_admin
+from sqlmodel import Session
+from uvicorn import run
 
 from api.account import routes as AccountRouting
+from api.account.admin import register_account_admin
 from api.organization import routes as OrganizationRouting
+from api.organization.admin import register_organization_admin
 from api.rooms import routes as RoomsRouting
+from api.rooms.admin import register_rooms_admin
+from configs.database import engine
+from configs.err_handler import global_integrity_error_handler
+from configs.settings import settings
+from configs.setup import setup
+
 
 @asynccontextmanager
 async def lifespan(app : FastAPI):
