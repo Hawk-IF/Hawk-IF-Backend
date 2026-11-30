@@ -41,3 +41,17 @@ jobs:
 
       - name: Run tests
         run: uv run python -m pytest
+        env:
+          ENVIRONMENT: development
+          DEBUG: "false"
+          SECRET_KEY: ci-only-secret-key
+          JWT_SECRET_KEY: ci-only-jwt-secret
+          ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+          REFRESH_TOKEN_EXPIRE_DAYS: "7"
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_SERVER: localhost
+          POSTGRES_DB: ci
+          REDIS_HOST: localhost
+          CELERY_BROKER_URL: redis://localhost:6379/1
+          CELERY_RESULT_BACKEND: redis://localhost:6379/2
