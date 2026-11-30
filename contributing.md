@@ -40,6 +40,13 @@ que é rodado em cada pull request e que sozinho rodas as outras ferramentas do 
 seu objetivo é manter uma integração continua de qualidade, então se qualquer processo falhar
 o pull request não poderá ser mergiado.
 
+O workflow do GitHub Actions em `.github/workflows/ci.yml` roda o pre-commit e
+os testes em todo pull request e em pushes para `main`. Os testes configuram
+SQLite em memória e não precisam de um servidor Redis; a dependência Python do
+Redis é instalada com o projeto, mas nenhum serviço externo ou segredo é usado
+no CI. O workflow solicita somente permissão de leitura do repositório, usa
+runners Linux hospedados pelo GitHub e cancela execuções anteriores redundantes.
+
 ### Tests:
 devem ser rodados usando : 
 ```bash

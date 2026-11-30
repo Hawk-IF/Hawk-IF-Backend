@@ -8,6 +8,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ## [Não lançado]
 
 ### Adicionado (Added)
+- Workflow de CI no GitHub Actions para executar pre-commit em pull requests e pushes para `main`, seguido dos testes com SQLite em memória, sem exigir servidor Redis ou segredos.
 - Hooks de pre-commit para lint com Ruff, padronização de imports e verificação de tipos com mypy; testes ficam fora da execução padrão e podem ser executados manualmente pelo hook opcional.
 - Tabela de referência das variáveis de ambiente e resumo das seções do README e da documentação em `/docs`.
 - Configuração do CORS com origens permitidas definidas em `CORS_ALLOWED_ORIGINS`, carregadas por `configs.settings`.
