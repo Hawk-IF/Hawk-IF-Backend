@@ -1,6 +1,5 @@
 from sqladmin import ModelView
 from sqlalchemy.orm import selectinload
-from sqlmodel import select
 
 from api.account.models import Group, User
 from api.organization.models import Campus, Section

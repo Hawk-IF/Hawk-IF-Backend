@@ -4,8 +4,8 @@ from pydantic import BaseModel, EmailStr, Field
 
 from api.core.constants import LONG_CHAR_SIZE, MEDIUM_CHAR_SIZE
 from api.core.schemas import BaseSystemSchema
-
 from api.organization.schemas.campus import UserCampusSchema
+
 
 class GroupSchema(BaseModel):
     name : str

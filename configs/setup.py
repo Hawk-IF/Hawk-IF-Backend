@@ -3,6 +3,7 @@ from sqlmodel import Session
 from api.account.groups import SystemGroups
 from api.account.models import User
 from api.account.repositories import GroupRepository, UserRepository
+from api.account.security import get_password_hash, system_password_hash
 from api.core.environments import get_environment_is_equal
 from api.organization.models import Campus, Institution
 from api.organization.repositories import CampusRepository, InstitutionRepository
@@ -40,6 +41,7 @@ def create_base_system_admin(session : Session):
         name="admin",
         email="admin@example.com",
         registration="00000000000",
+        password = get_password_hash("admin" , system_password_hash),
         is_staff=True,
         campus_id=campus.id
     )

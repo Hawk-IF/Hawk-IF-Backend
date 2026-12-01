@@ -8,11 +8,9 @@ from sqlmodel import Session
 from uvicorn import run
 
 from api.account import routes as AccountRouting
-from api.account.admin import register_account_admin
+from api.admin.configure_admin import configure_admin
 from api.organization import routes as OrganizationRouting
-from api.organization.admin import register_organization_admin
 from api.rooms import routes as RoomsRouting
-from api.rooms.admin import register_rooms_admin
 from configs.database import engine
 from configs.err_handler import global_integrity_error_handler
 from configs.settings import settings
@@ -36,6 +34,8 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+configure_admin(app)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ALLOWED_ORIGINS,
@@ -43,12 +43,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-admin = Admin(app, engine)
-
-register_account_admin(admin)
-register_organization_admin(admin)
-register_rooms_admin(admin)
 
 app.include_router(AccountRouting.router)
 app.include_router(OrganizationRouting.router)

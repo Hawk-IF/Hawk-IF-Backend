@@ -99,23 +99,27 @@ class BaseRepository(
         DataRepository[ModelType]
     ):
     
+    def __init__(self, model, session, extra_models=[] , get_create_keys = []):
+        super().__init__(model, session, extra_models)
+        self.get_create_keys = get_create_keys
 
     #ISSUE: refatorar esse method 
     
-    def get_or_create(self, defaults: Optional[dict] = None, **kwargs) -> Tuple[ModelType, bool]:
-
-        statement = select(self.model)
-        for key, value in kwargs.items():
-            statement = statement.where(getattr(self.model, key) == value)
+    def get_or_create(self,**kwargs) -> Tuple[ModelType, bool]:
         
-        db_obj = self.session.exec(statement).first()
+        filters = {}
+        for key in self.get_create_keys:
+            filters[key] = kwargs.get(key)
+        
+        db_obj = self.get_first(
+            **filters
+        )
+        
         
         if db_obj:
             return db_obj, False
 
         params = dict(kwargs)
-        if defaults:
-            params.update(defaults)
             
         db_obj = self.model(**params)
         self.session.add(db_obj)

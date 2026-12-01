@@ -17,6 +17,7 @@ from api.account.models import Group, User, UserGroups
 from api.organization.models import Campus, Floor, Institution, Section
 from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 from api.rooms.models import Device, Room
+from configs.setup import create_groups
 
 DEFAULT_QUANTITIES: dict[str, int] = {
     "institutions": 5,
@@ -108,6 +109,8 @@ def create_mock_data(
     _validate_quantities(quantities)
     data_faker = faker or Faker("pt_BR")
     token = uuid.uuid4().hex[:8].upper()
+    
+    create_groups(session)
 
     existing_institutions = list(session.exec(select(Institution)).all())
     existing_campuses = list(session.exec(select(Campus)).all())
