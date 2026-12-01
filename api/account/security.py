@@ -100,6 +100,7 @@ def set_tokens(response : Response , access_token : str | None = None , refresh_
             samesite=same_site,
             max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES
             )
+        
     if refresh_token:
         response.set_cookie(
             key="refresh_token",
