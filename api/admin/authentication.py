@@ -1,15 +1,21 @@
-from sqladmin.authentication import AuthenticationBackend
-from starlette.requests import Request
-from starlette.responses import RedirectResponse
-from sqlmodel import Session
 from jwt import decode
 from jwt.exceptions import InvalidTokenError
+from sqladmin.authentication import AuthenticationBackend
+from sqlmodel import Session
+from starlette.requests import Request
+from starlette.responses import RedirectResponse
 
+from api.account.repositories import UserRepository
+from api.account.security import (
+    authenticate_user,
+    create_access_token,
+    create_refresh_token,
+    get_access_token_by_refresh,
+    system_password_hash,
+)
 from configs.database import engine
 from configs.settings import settings
 
-from api.account.repositories import UserRepository
-from api.account.security import authenticate_user , system_password_hash , create_access_token , create_refresh_token , get_access_token_by_refresh
 
 class AdminAuth(AuthenticationBackend):
     def get_session(self):
@@ -44,7 +50,7 @@ class AdminAuth(AuthenticationBackend):
             user = authenticate_user(
                 username,password,repository,system_password_hash
             )
-        except:
+        except Exception:
             return False
         finally:
             self.close_session()
@@ -88,7 +94,7 @@ class AdminAuth(AuthenticationBackend):
                 data = self.valid_token(access_token)
                 if not data:
                     return False
-            except:
+            except Exception:
                 return False
 
         user = repository.get_by_id(data.get("sub"))

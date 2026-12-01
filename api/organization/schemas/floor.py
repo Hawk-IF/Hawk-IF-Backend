@@ -32,7 +32,7 @@ class FloorFilter(
 ):
     pass
 
-class SimpleSectionSchema(BaseModel):
+class SimpleSectionSchema(BaseSystemSchema):
     name : str
     
 class SimpleFloorSectionSchema(BaseModel):

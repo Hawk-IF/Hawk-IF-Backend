@@ -10,6 +10,7 @@ from uvicorn import run
 from api.account import routes as AccountRouting
 from api.admin.configure_admin import configure_admin
 from api.organization import routes as OrganizationRouting
+from api.rooms import models_events
 from api.rooms import routes as RoomsRouting
 from configs.database import engine
 from configs.err_handler import global_integrity_error_handler

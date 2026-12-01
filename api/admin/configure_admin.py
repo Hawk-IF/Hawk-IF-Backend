@@ -1,12 +1,12 @@
 from sqladmin import Admin
+
+from api.admin.account_admin import register_account_admin
+from api.admin.authentication import AdminAuth
+from api.admin.organization_admin import register_organization_admin
+from api.admin.room_admin import register_rooms_admin
 from configs.database import engine
 from configs.settings import settings
 
-from api.admin.authentication import AdminAuth
-
-from api.admin.account_admin import register_account_admin
-from api.admin.room_admin import register_rooms_admin
-from api.admin.organization_admin import register_organization_admin
 
 def configure_admin(app):
     authentication_backend = AdminAuth(secret_key=settings.SECRET_KEY)

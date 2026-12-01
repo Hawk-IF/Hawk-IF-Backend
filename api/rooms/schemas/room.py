@@ -29,17 +29,18 @@ class RoomUpdate(BaseModel):
 
 
 class RoomRead(BaseSystemSchema):
+    name : str 
     number: int
     status: RoomsStatus
     capacity: int | None
     floor : SimpleFloorSectionSchema
 
 class RoomDetail(BaseSystemSchema):
-    name: str = Field(min_length=1, max_length=MEDIUM_CHAR_SIZE)
-    number: int = Field(ge=1)
-    status: RoomsStatus = RoomsStatus.INACCESSIBLE
-    type: RoomsTypes = RoomsTypes.CLASSROOM
-    capacity: int | None = Field(default=None, ge=1)
+    name: str
+    number: int
+    status: RoomsStatus
+    type: RoomsTypes
+    capacity: int
     description: str | None = None
     floor : SimpleFloorSectionSchema
 
