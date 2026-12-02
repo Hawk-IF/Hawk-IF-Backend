@@ -1,19 +1,21 @@
 from contextlib import asynccontextmanager
+from logging import getLogger
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqladmin import Admin
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 from uvicorn import run
 
+from api import middlewares
 from api.account import routes as AccountRouting
 from api.admin.configure_admin import configure_admin
 from api.organization import routes as OrganizationRouting
 from api.rooms import models_events
 from api.rooms import routes as RoomsRouting
 from configs.database import engine
-from configs.err_handler import global_integrity_error_handler
+from configs.err_handler import global_integrity_error_handler, unknown_error_handler
+from configs.logger import setup_logging
 from configs.settings import settings
 from configs.setup import setup
 
@@ -21,6 +23,8 @@ from configs.setup import setup
 @asynccontextmanager
 async def lifespan(app : FastAPI):
     session = Session(engine)
+    getLogger("uvicorn:access").disabled = True
+    setup_logging()
     
     setup(session)
     yield
@@ -32,7 +36,7 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     description=settings.PROJECT_DESCRIPTION,
     version=settings.PROJECT_VERSION,
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 configure_admin(app)
@@ -45,11 +49,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.add_middleware(middlewares.LoggingMiddleware)
+
 app.include_router(AccountRouting.router)
 app.include_router(OrganizationRouting.router)
 app.include_router(RoomsRouting.router)
 
 app.add_exception_handler(IntegrityError,global_integrity_error_handler)
+app.add_exception_handler(Exception,unknown_error_handler)
+
 
 if __name__ == "__main__" and settings.ENVIRONMENT == "development":
     
@@ -58,6 +66,7 @@ if __name__ == "__main__" and settings.ENVIRONMENT == "development":
         port=8000,
         reload=True,
         workers=1,
-        timeout_graceful_shutdown=5
+        timeout_graceful_shutdown=5,
+        access_log=False,
     )
     
