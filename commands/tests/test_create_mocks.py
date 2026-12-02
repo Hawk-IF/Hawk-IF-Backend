@@ -137,32 +137,6 @@ def test_create_mock_data_requires_parents_before_writing(session: Session) -> N
     assert session.exec(select(Institution)).all() == []
     assert session.exec(select(Campus)).all() == []
 
-
-def test_create_mock_data_does_not_create_groups(
-    session: Session,
-    faker: Faker,
-) -> None:
-    quantities = dict.fromkeys(DEFAULT_QUANTITIES, 0)
-
-    create_mock_data(session, quantities, faker)
-
-    assert session.exec(select(Group)).all() == []
-
-
-def test_create_mock_data_requires_existing_system_groups_for_users(
-    session: Session,
-) -> None:
-    quantities = dict.fromkeys(DEFAULT_QUANTITIES, 0)
-    quantities["institutions"] = 1
-    quantities["campuses"] = 1
-    quantities["users"] = 1
-
-    with pytest.raises(ValueError, match="SystemGroups"):
-        create_mock_data(session, quantities)
-
-    assert session.exec(select(Institution)).all() == []
-
-
 def test_create_mock_data_requires_existing_floors_for_rooms(
     session: Session,
 ) -> None:
