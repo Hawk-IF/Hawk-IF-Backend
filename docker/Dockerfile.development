@@ -13,10 +13,8 @@ USER hawkif:hawkif
 
 COPY --chown=hawkif:hawkif pyproject.toml uv.lock /app/
 
-RUN uv venv
-
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen
+RUN --mount=type=cache,target=/home/hawkif/.cache/uv,uid=10001,gid=10001 \
+    uv sync --frozen --no-install-project
 
 COPY --chown=hawkif:hawkif --parents api configs main.py commands ./
 
