@@ -1,0 +1,25 @@
+FROM python:3.12.16-slim
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+RUN groupadd -g 10001 hawkif && \
+    useradd -u 10001 -g hawkif  -m hawkif
+
+WORKDIR /app
+
+RUN chown -R hawkif:hawkif /app
+
+USER hawkif:hawkif
+
+COPY --chown=hawkif:hawkif pyproject.toml uv.lock /app/
+
+RUN uv venv
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen
+
+COPY --chown=hawkif:hawkif --parents api configs main.py commands ./
+
+EXPOSE 8000
+
+ENTRYPOINT [ "uv" , "run" , "main.py" ]
