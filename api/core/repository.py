@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, status
 from sqlalchemy import or_
-from sqlmodel import Session, SQLModel, delete, select, update
+from sqlmodel import Session, SQLModel, col, delete, func, select, update
 
 ModelType = TypeVar("ModelType", bound=SQLModel)
 
@@ -62,6 +62,11 @@ class ReadRepository(Generic[ModelType]):
     def exists_by(self , **filters)->bool:
         query = self._select_or_filter(**filters)
         return self.session.exec(query).first() is not None
+    
+    def count(self , **filters)->int:
+        clauses = clauses = self._get_filters(**filters)
+        query = select(func.count(col(self.model.id))).where(or_(*clauses))
+        return self.session.exec(query).one()
     
 class DataRepository(Generic[ModelType]):
     

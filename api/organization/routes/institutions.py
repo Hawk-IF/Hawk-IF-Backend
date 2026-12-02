@@ -4,6 +4,7 @@ from fastapi import APIRouter, Query, Response, status
 
 from api.account.decorators import require_groups
 from api.account.groups import SystemGroups
+from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import institution_repository_dep
 from api.organization.models import Institution
@@ -26,20 +27,21 @@ def create_institution(
 ) -> InstitutionRead:
     return repository.create(Institution(**data.model_dump()))
 
-
 @router.get(
     "/institutions/",
-    response_model=list[InstitutionRead],
+    response_model=ResponseListSchema[InstitutionRead],
 )
 def get_institutions(
     repository: institution_repository_dep,
     filters : FilterInstitution = Query()
-) -> list[InstitutionRead]:
+) -> ResponseListSchema[InstitutionRead]:
     
-    return repository.get_all(
+    data =repository.get_all(
         limit=filters.limit,
         offset=filters.offset
     )
+    total = repository.count()
+    return ResponseListSchema(total=total,data=data)
 
 @router.get(
     "/institutions/{institution_id}/",

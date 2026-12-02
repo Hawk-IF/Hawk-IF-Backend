@@ -1,10 +1,11 @@
-from typing import Optional
+from typing import Generic, TypeVar
 from uuid import UUID
 
 from pydantic import BaseModel, Field
 
 from api.core.constants import PAGE_SIZE
 
+ListData = TypeVar("DT")
 
 class BaseSystemSchema(BaseModel):
     id : UUID
@@ -28,3 +29,10 @@ class PaginationSchema(BaseModel):
         ],
         title="Quantidade de items que vão ser pulados para a proxima consulta"
     )
+    
+class ResponseListSchema(
+    BaseModel,
+    Generic[ListData]
+):
+    total : int = Field(ge=0)
+    data : list[ListData]
