@@ -20,6 +20,7 @@ dependencies = [
     "sqladmin>=0.32.0",
     "sqlalchemy[asyncio]>=2.1.8",
     "sqlmodel>=0.0.50",
+    "structlog>=26.1.0",
     "uvicorn>=0.54.0",
 ]
 
