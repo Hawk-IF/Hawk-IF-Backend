@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, Query, Response, status
 
 from api.account.decorators import require_groups
 from api.account.groups import SystemGroups
+from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import campus_repository_dep
 from api.organization.models import Campus
@@ -30,13 +31,22 @@ def create_campus(data: CampusCreate, repository: campus_repository_dep) -> Camp
 
 @router.get(
     "/campuses/",
-    response_model=list[CampusRead],
+    response_model=ResponseListSchema[CampusRead],
 )
 def get_campuses(repository: campus_repository_dep , filters : CampusFilter = Query()) -> list[Campus]:
     filter_select = filters.model_dump(exclude_unset=True)
-    return repository.get_all(
+    
+    data = repository.get_all(
         **filter_select,
     )
+    
+    total = 0
+    
+    if filters.institution_id:
+        total = repository.count(institution_id = filters.institution_id)
+    else:
+        total = repository.count()
+    return ResponseListSchema(total=total,data=data)
 
 @router.get(
     "/campuses/{campus_id}/", 
