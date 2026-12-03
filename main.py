@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from logging import getLogger
 
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
@@ -50,6 +50,16 @@ app.add_middleware(
 )
 
 app.add_middleware(middlewares.LoggingMiddleware)
+
+@app.get(
+    "/health",
+    tags=["Health Check"],
+    summary="Perform a Health Check",
+    response_description="Return HTTP Status Code 200 (OK)",
+    status_code=status.HTTP_200_OK,
+)
+async def health():
+    return {"status": "ok"}
 
 app.include_router(AccountRouting.router)
 app.include_router(OrganizationRouting.router)
