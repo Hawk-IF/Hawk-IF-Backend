@@ -42,5 +42,37 @@ class RoomRepository(BaseRepository[Room]):
 class DeviceRepository(BaseRepository[Device]):
     def __init__(self, session: Session):
         super().__init__(Device, session)
+
+    
+    def get_by_id(self, id: UUID, campus_id: UUID) -> Device:
+        query = (
+            select(self.model)
+            .where(
+                self.model.id == id,
+                self.model.campus_id == campus_id,
+            )
+        )
+
+        result = self.session.exec(query).first()
+
+        if result is None:
+            self._raise_not_found()
+
+        return result
+
+    def get_all_by_campus(
+        self,
+        campus_id: UUID,
+        limit: int = 10,
+        offset: int = 0,
+    ) -> list[Device]:
+        query = (
+            select(self.model)
+            .where(self.model.campus_id == campus_id)
+            .offset(offset)
+            .limit(limit)
+        )
+
+        return self.session.exec(query).all()    
         
     
