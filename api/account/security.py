@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timedelta, timezone
 from typing import Literal
 
 from fastapi import Response
@@ -96,7 +96,7 @@ def set_tokens(response : Response , access_token : str | None = None , refresh_
             httponly=True,
             secure=is_production,
             samesite=same_site,
-            max_age=datetime(minute=settings.ACCESS_TOKEN_EXPIRE_MINUTES).second
+            max_age=int(timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES).total_seconds())
             )
         
     if refresh_token:
@@ -106,6 +106,6 @@ def set_tokens(response : Response , access_token : str | None = None , refresh_
             httponly=True,
             secure=is_production,
             samesite=same_site,
-            max_age=datetime(day=settings.REFRESH_TOKEN_EXPIRE_DAYS).second,
+            max_age=int(timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS).total_seconds()),
             path="/token/refresh"
             )
