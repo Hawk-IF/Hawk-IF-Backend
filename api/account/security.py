@@ -86,10 +86,8 @@ def get_current_user(token: str, repository : UserRepository):
     user = repository.get_by_id(data.sub)
     return user
 
-def set_tokens(response : Response , access_token : str | None = None , refresh_token : str | None = None ):
+def set_tokens(response : Response , access_token : str | None = None , refresh_token : str | None = None , same_site: Literal["none" , "lax"] = "lax"):
     is_production = get_environment_is_equal("production")
-    same_site: Literal["none"] = "none"
-    
     
     if access_token:
         response.set_cookie(
@@ -98,7 +96,7 @@ def set_tokens(response : Response , access_token : str | None = None , refresh_
             httponly=True,
             secure=is_production,
             samesite=same_site,
-            max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES
+            max_age=datetime(minute=settings.ACCESS_TOKEN_EXPIRE_MINUTES).second
             )
         
     if refresh_token:
@@ -108,6 +106,6 @@ def set_tokens(response : Response , access_token : str | None = None , refresh_
             httponly=True,
             secure=is_production,
             samesite=same_site,
-            max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS,
+            max_age=datetime(day=settings.REFRESH_TOKEN_EXPIRE_DAYS).second,
             path="/token/refresh"
             )
