@@ -1,7 +1,10 @@
 import pytest
+from time import sleep
 
 from api.account.tests.factories import UserFactory 
 from api.account.security import valid_token
+
+from api.core.tests.mixins import VerifyLoginRequireMixin
 
 class TestLoginAnyUser:
     
@@ -35,9 +38,14 @@ class TestLoginAnyUser:
         
         assert user.id.__str__() == data.get("sub")
         
-class TestLogoutView:
-    
+class TestLogoutView(
+      VerifyLoginRequireMixin
+):
+        
     url = "token/logout/"
+    
+    def realize_req(self, client, url):
+        return client.post(url)    
     
     def test_if_tokens_are_exclude(self , client):
         user = UserFactory()
@@ -57,15 +65,13 @@ class TestLogoutView:
         assert cookies.get("access_token") is None and cookies.get("refresh_token") is None
         
     
-    def test_logout_without_cookies(self , client):
-        response = client.post(
-            self.url,
-        )
-        assert response.status_code == 401
-        
-    
-class TestVerifyAccessTokenView:
+class TestVerifyAccessTokenView(
+    VerifyLoginRequireMixin
+):
     url = "token/verify/"
+    
+    def realize_req(self, client, url):
+        return client.post(url)
     
     def test_verify_access_token_with_a_valid_token(self , client):
         user = UserFactory()
@@ -80,9 +86,16 @@ class TestVerifyAccessTokenView:
         
         assert response.status_code == 204
 
-class TestRefreshAccessTokenView:
+class TestRefreshAccessTokenView(
+    VerifyLoginRequireMixin
+):
     
     url = "token/refresh/"
+    
+    def realize_req(self, client, url):
+        return client.post(
+            url,
+        )
     
     def test_get_a_new_access_token(self , client):
         user = UserFactory()
@@ -93,6 +106,8 @@ class TestRefreshAccessTokenView:
         
         cookies = response.cookies
         access_token = cookies.get("access_token")
+        
+        sleep(1)
         
         new_response = client.post(
             self.url

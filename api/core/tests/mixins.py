@@ -23,3 +23,29 @@ class VerifyViewPermission:
             
             assert response.status_code == 401
             
+class VerifyLoginRequireMixin:
+    
+    def get_user(self):
+        return UserFactory()
+    
+    def get_url(self):
+        return self.url
+    
+    def realize_req(self , client , url):
+        return client.get(url)
+    
+    def test_view_with_anonymous_user(self , client):
+        user = self.get_user()
+        
+        response = self.realize_req(client , self.get_url())
+        
+        assert response.status_code == 401
+            
+    def test_view_with_login_user(self , client):
+        user = self.get_user()
+        
+        login_client(client, user.email)
+        
+        response = self.realize_req(client,self.get_url())
+        
+        assert response.status_code < 400
