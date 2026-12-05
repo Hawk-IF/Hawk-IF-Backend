@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 from logging import getLogger
+from sys import argv
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -65,6 +66,7 @@ if __name__ == "__main__" and settings.ENVIRONMENT == "development":
     
     run(
         "main:app",
+        host=settings.HOST_API,
         port=8000,
         reload=True,
         workers=1,

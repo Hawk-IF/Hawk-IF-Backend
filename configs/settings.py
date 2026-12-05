@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     DEBUG: bool
     SECRET_KEY: str
     CORS_ALLOWED_ORIGINS: list[str] = []
+    HOST_API : str = "127.0.0.1"
 
     # Autenticação JWT
     JWT_SECRET_KEY: str
