@@ -20,12 +20,15 @@ dependencies = [
     "sqladmin>=0.32.0",
     "sqlalchemy[asyncio]>=2.1.8",
     "sqlmodel>=0.0.50",
+    "structlog>=26.1.0",
     "uvicorn>=0.54.0",
 ]
 
 [dependency-groups]
 dev = [
+    "factory-boy>=3.3.3",
     "faker>=40.39.0",
+    "fakeredis>=2.41.0",
     "httpx>=0.28.1",
     "import-linter>=2.15",
     "mypy>=2.4.1",

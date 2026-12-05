@@ -10,6 +10,7 @@ from uvicorn import run
 from api import middlewares
 from api.account import routes as AccountRouting
 from api.admin.configure_admin import configure_admin
+from api.core import core_routes as CoreRoutes
 from api.organization import routes as OrganizationRouting
 from api.rooms import models_events
 from api.rooms import routes as RoomsRouting
@@ -54,6 +55,7 @@ app.add_middleware(middlewares.LoggingMiddleware)
 app.include_router(AccountRouting.router)
 app.include_router(OrganizationRouting.router)
 app.include_router(RoomsRouting.router)
+app.include_router(CoreRoutes.router)
 
 app.add_exception_handler(IntegrityError,global_integrity_error_handler)
 app.add_exception_handler(Exception,unknown_error_handler)

@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from typing import Literal
+from uuid import UUID
 
 from fastapi import Response
 from fastapi.exceptions import HTTPException
@@ -75,7 +76,7 @@ def verify_token(token) -> TokenData:
     
 def get_access_token_by_refresh(refresh_token : str , repository : UserRepository):
     payload = valid_token(refresh_token)
-    sub = payload.get("sub")
+    sub = UUID(payload.get("sub"))
     if payload.get("type") != "refresh":
         raise credentials_exception
     

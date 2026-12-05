@@ -1,11 +1,14 @@
 import pytest
 from faker import Faker
+from fakeredis import FakeAsyncRedis
 from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 
-from api.core.tests.utils import CreateDataUtil
+from api.account.tests.factories import GroupFactory, UserFactory
+from api.organization.tests.factories import CampusFactory, InstitutionFactory
 from configs.database import get_session
+from configs.redis import RedisClient, get_redis_client
 from main import app
 
 sqlite_url = "sqlite:///:memory:"
@@ -24,14 +27,33 @@ def session_fixture():
         yield session
         
     SQLModel.metadata.drop_all(test_engine)
+    
+@pytest.fixture(autouse=True)
+def set_session(session):
+  for factory in [
+      InstitutionFactory,
+      CampusFactory,
+      UserFactory,
+      GroupFactory,
+  ]:
+    factory._meta.sqlalchemy_session = session
 
+@pytest.fixture(name="redis_client")
+def redis_client_fixture():
+    client = RedisClient("teste")
+    client._client = FakeAsyncRedis()
+    return client
 
 @pytest.fixture(name="client")
-def client_fixture(session: Session):
+def client_fixture(session: Session , redis_client : RedisClient):
     def get_session_override():
         return session
+    
+    def get_redis_override():
+        return redis_client
 
     app.dependency_overrides[get_session] = get_session_override
+    app.dependency_overrides[get_redis_client] = get_redis_override
     client = TestClient(app)
     yield client
     app.dependency_overrides.clear()
@@ -41,7 +63,3 @@ def faker_fixture():
     return Faker(
         
     )
-    
-@pytest.fixture(name="create_data")
-def create_data_fixture(faker : Faker):
-    return CreateDataUtil(faker)
