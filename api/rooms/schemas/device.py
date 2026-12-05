@@ -29,6 +29,7 @@ class DeviceRead(BaseSystemSchema):
     mask: str
     type: DevicesTypes
     room_id: UUID | None
+    campus_id: UUID
 
 
 class DeviceFilter(PaginationSchema):

@@ -9,7 +9,7 @@ from api.core.models import BaseModel
 from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 
 if TYPE_CHECKING:
-    from api.organization.models import Floor
+    from api.organization.models import Campus, Floor
 
 
 class Room(BaseModel, table=True):
@@ -49,3 +49,12 @@ class Device(BaseModel, table=True):
     )
     
     room: Optional["Room"] = Relationship(back_populates="devices")
+
+    campus_id: uuid.UUID = Field(
+        foreign_key="campuses.id",
+        nullable=False,
+        index=True,
+    )
+
+    campus: "Campus" = Relationship(back_populates="devices")
+    
