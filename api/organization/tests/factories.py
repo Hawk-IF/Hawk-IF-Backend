@@ -2,6 +2,7 @@ from faker import Faker
 from uuid import uuid4
 from factory.alchemy import SQLAlchemyModelFactory
 from factory import SubFactory
+import factory
 
 from api.core.constants import MEDIUM_CHAR_SIZE , SHORT_CHAR_SIZE
 
@@ -11,8 +12,12 @@ faker = Faker()
 
 class InstitutionFactory(SQLAlchemyModelFactory):
     
-    name = faker.text(max_nb_chars=MEDIUM_CHAR_SIZE)
-    acronym = faker.text(max_nb_chars=SHORT_CHAR_SIZE)
+    name = factory.LazyFunction(
+        lambda: faker.text(max_nb_chars=MEDIUM_CHAR_SIZE)
+    )
+    acronym = factory.LazyFunction(
+        lambda: faker.text(max_nb_chars=SHORT_CHAR_SIZE)
+    )
     
     class Meta:
         model = Institution
