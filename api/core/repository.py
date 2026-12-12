@@ -94,10 +94,10 @@ class DataRepository(Generic[ModelType]):
         return updated_model
 
     def delete_by_id(self, id: UUID) -> None:
-        delete(
+        stmt = delete(
             self.model,
         ).where(self.model.id == id)
-    
+        self.session.exec(stmt)
 
 class BaseRepository(
         ReadRepository[ModelType],
