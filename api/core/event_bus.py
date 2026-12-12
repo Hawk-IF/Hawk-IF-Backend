@@ -11,6 +11,7 @@ R = TypeVar("R")
 
 class EventChannels(Enum):
     ROOM_STATUS_UPDATED = "room:status:updated"
+    ROOM_UPDATED = "room:updated"
     
 
 class EventBus:

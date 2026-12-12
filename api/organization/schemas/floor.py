@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.core.schemas import BaseSystemSchema, PaginationSchema
 
@@ -33,8 +33,11 @@ class FloorFilter(
     pass
 
 class SimpleSectionSchema(BaseSystemSchema):
+    model_config = ConfigDict(from_attributes=True)
     name : str
     
 class SimpleFloorSectionSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    
     number : int
     section : SimpleSectionSchema

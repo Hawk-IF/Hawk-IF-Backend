@@ -13,7 +13,7 @@ class RoomRepository(BaseRepository[Room]):
         super().__init__(Room, session,[Room,Section])
 
     def base_select(self):
-        return select(self.model).join(self.model.floor).join(Floor.section) 
+        return select(self.model).join(self.model.floor).join(Floor.section).options(selectinload(self.model.floor))
     
     def get_by_id(self, id , campus_id : UUID)->Room:
         query = self.base_select().where(self.model.id == id , Section.campus_id == campus_id)

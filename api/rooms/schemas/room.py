@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.core.constants import MEDIUM_CHAR_SIZE
 from api.core.schemas import BaseSystemSchema, PaginationSchema
@@ -36,6 +36,8 @@ class RoomRead(BaseSystemSchema):
     floor : SimpleFloorSectionSchema
 
 class RoomDetail(BaseSystemSchema):
+    model_config = ConfigDict(from_attributes=True)
+    
     name: str
     number: int
     status: RoomsStatus
