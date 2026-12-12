@@ -20,7 +20,6 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="account/login/")
 credentials_exception = HTTPException(
     status_code=401,
     detail="Could not validate credentials",
-    headers={"WWW-Authenticate": "Bearer"},
 )
 
 def verify_password(password, hashed_password , password_hash : HasherProtocol):
@@ -33,7 +32,6 @@ def authenticate_user(email : str , password : str , repository : UserRepository
     error_exception = HTTPException(
             status_code=401,
             detail="Incorrect username or password",
-            headers={"WWW-Authenticate": "Bearer"},
         )
     user = repository.get_by_email(email)
     if user is None:
