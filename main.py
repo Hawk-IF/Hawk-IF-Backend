@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
+from starlette.middleware.sessions import SessionMiddleware
 from uvicorn import run
 
 from api import middlewares
@@ -49,6 +50,12 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+)
+
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=settings.SECRET_KEY,
+    https_only=False,
 )
 
 app.add_middleware(middlewares.LoggingMiddleware)

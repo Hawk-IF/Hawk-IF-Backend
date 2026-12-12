@@ -68,6 +68,11 @@ class Settings(BaseSettings):
     # Celery
     CELERY_BROKER_URL: RedisDsn
     CELERY_RESULT_BACKEND: RedisDsn
+    
+    # Suap
+    SUAP_CLIENT_ID : str = ""
+    SUAP_CLIENT_SECRET : str = ""
+    
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE_PATH,
