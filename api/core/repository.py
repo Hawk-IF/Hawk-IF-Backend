@@ -68,6 +68,14 @@ class ReadRepository(Generic[ModelType]):
         query = select(func.count(col(self.model.id))).where(or_(*clauses))
         return self.session.exec(query).one()
     
+    def get_paginate(self ,limit : int = 10 , offset : int = 0 , **filters):
+        data = self.get_all(limit,offset,**filters)
+        total = self.count(**filters)
+        return {
+            "total" : total,
+            "data" : data
+        }
+    
 class DataRepository(Generic[ModelType]):
     
     def __init__(self, model: Type[ModelType], session: Session):

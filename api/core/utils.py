@@ -16,3 +16,4 @@ def valid_updated_data(data : BaseModel):
 def get_event_data(message):
     if message and message.get("type") == "message":
         return loads(message.get("data"))
+    

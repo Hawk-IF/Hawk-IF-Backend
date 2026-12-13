@@ -36,17 +36,9 @@ def create_campus(data: CampusCreate, repository: campus_repository_dep) -> Camp
 def get_campuses(repository: campus_repository_dep , filters : CampusFilter = Query()) -> list[Campus]:
     filter_select = filters.model_dump(exclude_unset=True)
     
-    data = repository.get_all(
+    return repository.get_paginate(
         **filter_select,
     )
-    
-    total = 0
-    
-    if filters.institution_id:
-        total = repository.count(institution_id = filters.institution_id)
-    else:
-        total = repository.count()
-    return ResponseListSchema(total=total,data=data)
 
 @router.get(
     "/campuses/{campus_id}/", 

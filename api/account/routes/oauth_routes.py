@@ -8,6 +8,7 @@ from api.account.deps import group_repository_dep, oauth_dep, user_repository_de
 from api.account.security import create_access_token, create_refresh_token, set_tokens
 from api.account.services import get_suap_user, sync_user_data
 from api.organization.deps import campus_repository_dep, institution_repository_dep
+from configs.settings import settings
 
 router = APIRouter(
     tags=["oAuth"],
@@ -17,8 +18,6 @@ router = APIRouter(
 @router.get("/suap/login/")
 async def start_login_suap(request : Request , oauth : oauth_dep):
     callback_url = request.url_for("suap_callback")
-    next_url = request.headers.get("origin") or "/"
-    request.session["frontend_origin"] = next_url
     return await oauth.suap.authorize_redirect(request,callback_url)
     
 @router.get(
@@ -50,8 +49,7 @@ async def login_suap(
     access_token = create_access_token(user)
     refresh_token = create_refresh_token(user)
     
-    frontend_origin = request.session.pop("frontend_origin", "/")
-    response = RedirectResponse(frontend_origin,status_code=302)
+    response = RedirectResponse(settings.APP_URL,status_code=302)
     set_tokens(
         response,
         access_token,

@@ -13,6 +13,7 @@ from api.core.event_bus import (
     EventChannels,
     publish_events_after_success,
 )
+from api.core.schemas import ResponseListSchema
 from api.core.utils import get_event_data, valid_updated_data
 from api.integrations.deps import api_client_dep
 from api.organization.deps import floor_repository_dep
@@ -55,14 +56,14 @@ async def create_room(
     send_create_room_event_service(repository, user.campus_id, event_publisher)
     return result
 
-@router.get("/rooms/", response_model=list[RoomRead])
+@router.get("/rooms/", response_model=ResponseListSchema[RoomRead])
 def get_rooms(
     repository: room_repository_dep,
     user : user_dep,
     filters: RoomFilter = Query(),
-) -> list[RoomRead]:
+):
     filters_selected = filters.model_dump(exclude_unset=True) 
-    return repository.get_all(
+    return repository.get_paginate(
         **filters_selected,
         campus_id=user.campus_id,
     )

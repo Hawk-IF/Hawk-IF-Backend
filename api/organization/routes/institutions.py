@@ -36,12 +36,10 @@ def get_institutions(
     filters : FilterInstitution = Query()
 ) -> ResponseListSchema[InstitutionRead]:
     
-    data =repository.get_all(
-        limit=filters.limit,
-        offset=filters.offset
+    return repository.get_paginate(
+        filters.limit,
+        filters.offset,
     )
-    total = repository.count()
-    return ResponseListSchema(total=total,data=data)
 
 @router.get(
     "/institutions/{institution_id}/",

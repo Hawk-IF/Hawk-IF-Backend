@@ -1,15 +1,21 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 
 from api.account.decorators import require_groups
 from api.account.deps import user_dep
 from api.account.groups import SystemGroups
 from api.account.models import User
+from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import section_repository_dep
 from api.organization.models import Section
-from api.organization.schemas import SectionCreate, SectionRead, SectionUpdate
+from api.organization.schemas import (
+    SectionCreate,
+    SectionFilter,
+    SectionRead,
+    SectionUpdate,
+)
 
 router = APIRouter(tags=["Sections"])
 
@@ -25,18 +31,24 @@ router = APIRouter(tags=["Sections"])
 def create_section(
     data: SectionCreate,
     repository: section_repository_dep,
-    user : user_dep
+    user : user_dep, 
 ) -> Section:
     return repository.create(Section(**data.model_dump(),campus_id=user.campus_id))
 
 
 @router.get(
     "/sections/", 
-    response_model=list[SectionRead]
+    response_model=ResponseListSchema[SectionRead]
 )
-def get_sections(repository: section_repository_dep,user : user_dep) -> list[Section]:
-    return repository.get_all(
-        campus_id = user.campus_id
+def get_sections(
+    repository: section_repository_dep,
+    user : user_dep,
+    filters : SectionFilter = Query(),
+):
+    filter_select = filters.model_dump(exclude_unset=True)    
+    return repository.get_paginate(
+        campus_id = user.campus_id,
+        **filter_select
     )
 
 

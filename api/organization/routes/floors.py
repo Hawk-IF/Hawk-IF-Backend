@@ -6,6 +6,7 @@ from api.account.decorators import require_groups
 from api.account.deps import user_dep
 from api.account.groups import SystemGroups
 from api.account.models import User
+from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import floor_repository_dep, section_repository_dep
 from api.organization.models import Floor, Section
@@ -25,13 +26,15 @@ def create_floor(data: FloorCreate, repository: floor_repository_dep , section_r
     return repository.create(Floor(**data.model_dump()))
 
 
-@router.get("/floors/", response_model=list[FloorRead])
+@router.get("/floors/", response_model=ResponseListSchema[FloorRead])
 def get_floors(repository: floor_repository_dep , user : user_dep ,filters : FloorFilter = Query()) -> list[Floor]:
-    return repository.get_all(
-        campus_id=user.campus_id,
-        offset=filters.offset,
-        limit=filters.limit,
+    filter_select = filters.model_dump(exclude_unset=True)
+        
+    result = repository.get_paginate(
+        **filter_select,
     )
+    
+    return result
 
 
 @router.get(

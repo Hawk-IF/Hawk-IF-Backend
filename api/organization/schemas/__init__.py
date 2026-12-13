@@ -16,7 +16,12 @@ from api.organization.schemas.institution import (
     InstitutionRead,
     InstitutionUpdate,
 )
-from api.organization.schemas.section import SectionCreate, SectionRead, SectionUpdate
+from api.organization.schemas.section import (
+    SectionCreate,
+    SectionFilter,
+    SectionRead,
+    SectionUpdate,
+)
 
 __all__ = [
     "CampusCreate",
@@ -34,4 +39,5 @@ __all__ = [
     "SectionCreate",
     "SectionRead",
     "SectionUpdate",
+    "SectionFilter"
 ]
