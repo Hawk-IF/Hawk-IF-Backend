@@ -15,7 +15,6 @@ from api.core.event_bus import (
 )
 from api.core.schemas import ResponseListSchema
 from api.core.utils import get_event_data, valid_updated_data
-from api.integrations.deps import api_client_dep
 from api.organization.deps import floor_repository_dep
 from api.rooms.deps import room_repository_dep
 from api.rooms.models import Room
@@ -149,7 +148,3 @@ async def delete_room(
     repository.get_by_id(room_id,user.campus_id)
     repository.delete_by_id(room_id)
     sent_delete_room_event_service(repository , user.campus_id , event_publisher)
-
-@router.post("/rooms/status")
-def set_room_status(client : api_client_dep):
-    pass
