@@ -17,6 +17,8 @@ router = APIRouter(
 @router.get("/suap/login/")
 async def start_login_suap(request : Request , oauth : oauth_dep):
     callback_url = request.url_for("suap_callback")
+    next_url = request.headers.get("origin") or "/"
+    request.session["frontend_origin"] = next_url
     return await oauth.suap.authorize_redirect(request,callback_url)
     
 @router.get(
@@ -26,7 +28,6 @@ async def start_login_suap(request : Request , oauth : oauth_dep):
 )
 async def login_suap(
     request : Request , 
-    response : Response,
     oauth : oauth_dep,
     repository : user_repository_dep,
     institution_repository : institution_repository_dep,
@@ -49,6 +50,7 @@ async def login_suap(
     access_token = create_access_token(user)
     refresh_token = create_refresh_token(user)
     
+    response = RedirectResponse("/docs/",status_code=302)
     set_tokens(
         response,
         access_token,
@@ -56,4 +58,4 @@ async def login_suap(
     )
     
     
-    return RedirectResponse("/")
+    return response
