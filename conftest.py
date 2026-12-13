@@ -5,7 +5,9 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 
+from api.account.groups import SystemGroups
 from api.account.tests.factories import GroupFactory, UserFactory
+from api.core.tests.utils import login_client
 from api.organization.tests.factories import CampusFactory, InstitutionFactory
 from configs.database import get_session
 from configs.redis import RedisClient, get_redis_client
@@ -63,3 +65,12 @@ def faker_fixture():
     return Faker(
         
     )
+
+@pytest.fixture
+def institution_coordinator(client):
+    group = GroupFactory(name=SystemGroups.INSTITUTION_COORDINATOR.value)
+    user = UserFactory(groups=[group])
+
+    login_client(client, user.email)
+
+    return user

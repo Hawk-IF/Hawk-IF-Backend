@@ -24,12 +24,15 @@ class InstitutionFactory(SQLAlchemyModelFactory):
         sqlalchemy_session_persistence = "commit"
         
 class CampusFactory(SQLAlchemyModelFactory):
-    
-    name = faker.city()
-    acronym = faker.city()
-    
+    name = factory.LazyFunction(faker.city)
+    acronym = factory.LazyFunction(
+        lambda: faker.pystr(
+            min_chars=1,
+            max_chars=SHORT_CHAR_SIZE,
+        )
+    )
     institution = SubFactory(InstitutionFactory)
-    
+
     class Meta:
         model = Campus
         sqlalchemy_session_persistence = "commit"

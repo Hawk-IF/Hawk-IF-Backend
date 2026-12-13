@@ -27,7 +27,7 @@ class GroupFactory(SQLAlchemyModelFactory):
 class UserFactory(SQLAlchemyModelFactory):
     id = LazyAttribute(lambda _ : uuid4())
     name = faker.name()
-    email = faker.email()
+    email = factory.LazyFunction(faker.email)
     photo_url = faker.image_url()
     registration = None
     password = None

@@ -12,16 +12,38 @@ class VerifyViewPermission:
     allowed_groups : list[SystemGroups]
     not_allowed_groups : list[SystemGroups]
     
-    def verify_permission_client_req(self):
-        pass
-    
-    def test_view_with_incorrect_group(self , client):
+    def verify_permission_client_req(self, client):
+        raise NotImplementedError
+
+    def get_user_with_group(self, group: SystemGroups):
+        return UserFactory(
+            groups=[GroupFactory(name=group.value)]
+        )
+
+    def test_view_with_anonymous_user(self, client):
+        response = self.verify_permission_client_req(client)
+
+        assert response.status_code == 401
+
+    def test_view_with_incorrect_group(self, client):
         for group in self.not_allowed_groups:
-            user = UserFactory(GroupFactory(name=group.value))
-            login_client(client,user.email)
-            response = self.verify_permission_client_req()
-            
-            assert response.status_code == 401
+            user = self.get_user_with_group(group)
+
+            login_client(client, user.email)
+
+            response = self.verify_permission_client_req(client)
+
+            assert response.status_code == 403
+
+    def test_view_with_correct_group(self, client):
+        for group in self.allowed_groups:
+            user = self.get_user_with_group(group)
+
+            login_client(client, user.email)
+
+            response = self.verify_permission_client_req(client)
+
+            assert response.status_code < 400
             
 class VerifyLoginRequireMixin:
     
