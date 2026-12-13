@@ -50,7 +50,8 @@ async def login_suap(
     access_token = create_access_token(user)
     refresh_token = create_refresh_token(user)
     
-    response = RedirectResponse("/docs/",status_code=302)
+    frontend_origin = request.session.pop("frontend_origin", "/")
+    response = RedirectResponse(frontend_origin,status_code=302)
     set_tokens(
         response,
         access_token,
