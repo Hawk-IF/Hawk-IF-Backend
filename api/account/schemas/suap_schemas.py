@@ -11,3 +11,11 @@ class SuapUser(BaseModel):
     foto: str
     tipo_usuario: str
     campus : str
+    
+class CampusSuap(BaseModel):
+    nome: str
+    sigla: str
+    endereco: None | str
+    cep: None | str
+    telefone: None | str
+    fax : None | str

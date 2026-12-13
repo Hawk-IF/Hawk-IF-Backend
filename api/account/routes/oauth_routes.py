@@ -1,14 +1,15 @@
 from authlib.integrations.starlette_client import OAuthError
-from fastapi import HTTPException, Response
+from fastapi import HTTPException
 from fastapi.requests import Request
 from fastapi.responses import RedirectResponse
 from fastapi.routing import APIRouter
 
-from api.account.deps import group_repository_dep, oauth_dep, user_repository_dep
+from api.account.deps import group_repository_dep, user_repository_dep
 from api.account.security import create_access_token, create_refresh_token, set_tokens
 from api.account.services import get_suap_user, sync_user_data
 from api.organization.deps import campus_repository_dep, institution_repository_dep
 from configs.settings import settings
+from configs.oauth import oauth_dep
 
 router = APIRouter(
     tags=["oAuth"],

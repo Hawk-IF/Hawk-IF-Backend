@@ -31,7 +31,7 @@ def create_base_system_admin(session : Session):
     
     campus_repository = CampusRepository(session)
     campus = campus_repository.get_or_create(
-        name="Pau dos Ferros",
+        name="CAMPUS PAU DOS FERROS",
         acronym = "PF",
         institution_id=institution.id
     )[0]

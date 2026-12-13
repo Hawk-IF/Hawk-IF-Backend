@@ -9,7 +9,8 @@ from api.core.models import BaseModel
 
 if TYPE_CHECKING:
     from api.account.models import User
-    from api.rooms.models import Device, Room
+    from api.rooms.models import Room
+    from api.integrations.models import IntegrationClient
 
 class Institution(BaseModel, table=True):
     __tablename__ = "institutions"
@@ -45,6 +46,9 @@ class Campus(BaseModel, table=True):
     )
     devices: list["Device"] = Relationship(back_populates="campus")
     users : list["User"] = Relationship(back_populates="campus")
+    integrations : list["IntegrationClient"] = Relationship(
+        back_populates="campus",  
+    )
     
 
 

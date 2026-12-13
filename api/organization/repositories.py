@@ -8,7 +8,7 @@ from api.organization.models import Campus, Floor, Institution, Section
 
 class CampusRepository(BaseRepository[Campus]):
     def __init__(self, session: Session):
-        super().__init__(Campus, session)
+        super().__init__(Campus, session , get_create_keys=["name","acronym"])
         
 class FloorRepository(BaseRepository[Floor]):
     def __init__(self, session: Session):
@@ -28,7 +28,7 @@ class FloorRepository(BaseRepository[Floor]):
 
 class InstitutionRepository(BaseRepository[Institution]):
     def __init__(self, session: Session):
-        super().__init__(Institution, session)
+        super().__init__(Institution, session , get_create_keys=["name","acronym"])
 
 class SectionRepository(BaseRepository[Section]):
     def __init__(self, session: Session):
