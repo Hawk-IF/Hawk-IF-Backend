@@ -73,6 +73,9 @@ class Settings(BaseSettings):
     SUAP_CLIENT_ID : str = ""
     SUAP_CLIENT_SECRET : str = ""
     
+    # Front
+    APP_URL : str = "http://hawkif.localhost:8080/"
+    
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE_PATH,
