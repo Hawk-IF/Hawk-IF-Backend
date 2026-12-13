@@ -1,11 +1,10 @@
 from authlib.integrations.starlette_client import OAuthError
 from fastapi import HTTPException, Response
 from fastapi.requests import Request
+from fastapi.responses import RedirectResponse
 from fastapi.routing import APIRouter
 
 from api.account.deps import group_repository_dep, oauth_dep, user_repository_dep
-from api.account.schemas.suap_schemas import SuapUser
-from api.account.schemas.user_schemas import SimpleUserInfos
 from api.account.security import create_access_token, create_refresh_token, set_tokens
 from api.account.services import get_suap_user, sync_user_data
 from api.organization.deps import campus_repository_dep, institution_repository_dep
@@ -17,11 +16,13 @@ router = APIRouter(
 
 @router.get("/suap/login/")
 async def start_login_suap(request : Request , oauth : oauth_dep):
-    return await oauth.suap.authorize_redirect(request,"http://localhost:8000/account/suap/login/callback")
+    callback_url = request.url_for("suap_callback")
+    return await oauth.suap.authorize_redirect(request,callback_url)
     
 @router.get(
     "/suap/login/callback",
-    response_model=SimpleUserInfos
+    name="suap_callback",
+    status_code=301
 )
 async def login_suap(
     request : Request , 
@@ -55,4 +56,4 @@ async def login_suap(
     )
     
     
-    return user
+    return RedirectResponse("/")
