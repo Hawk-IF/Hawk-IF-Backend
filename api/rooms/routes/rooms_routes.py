@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, Query, Response, status , Request
 from fastapi.sse import EventSourceResponse
 from sqlmodel import Session
 
@@ -16,7 +16,7 @@ from api.core.event_bus import (
 from api.core.schemas import ResponseListSchema
 from api.core.utils import get_event_data, valid_updated_data
 from api.integrations.deps import api_client_dep
-from api.organization.deps import floor_repository_dep
+from api.organization.deps import floor_repository_dep 
 from api.rooms.deps import room_repository_dep
 from api.rooms.models import Room
 from api.rooms.repositories import RoomRepository
@@ -28,6 +28,7 @@ from api.rooms.schemas import (
     RoomStatusQuantity,
     RoomUpdate,
 )
+from api.rooms.schemas.room import RoomStatusChange
 from api.rooms.services import (
     send_create_room_event_service,
     send_update_room_event_service,
@@ -150,6 +151,8 @@ async def delete_room(
     repository.delete_by_id(room_id)
     sent_delete_room_event_service(repository , user.campus_id , event_publisher)
 
-@router.post("/rooms/status")
-def set_room_status(client : api_client_dep):
+@router.post("/rooms/status/")
+async def set_room_status(
+    data : RoomStatusChange
+):
     pass
