@@ -1,4 +1,6 @@
 from uuid import UUID
+from typing import Literal
+from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -53,3 +55,8 @@ class RoomStatusQuantity(BaseModel):
     Free : int
     Used : int
     Inaccessible : int
+
+class RoomStatusChange(BaseModel):
+    device_id : str
+    state : Literal["on","off"]
+    observed_at : datetime

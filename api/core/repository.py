@@ -123,7 +123,6 @@ class BaseRepository(
         filters = {}
         for key in self.get_create_keys:
             filters[key] = kwargs.get(key)
-        
         db_obj = self.get_first(
             **filters
         )
