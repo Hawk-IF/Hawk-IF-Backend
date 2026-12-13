@@ -50,4 +50,5 @@ class SimpleUserInfos(BaseModel):
     name : str
     photo_url : None | str
     groups : list[GroupSchema]
+    email : EmailStr
     
