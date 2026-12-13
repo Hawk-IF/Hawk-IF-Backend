@@ -30,3 +30,16 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - **Qualidade de Código e Testes (`pytest.ini`):**  estruturação base para execução de testes automatizados com `pytest`.
 - **Documentação Inicial (`README.md`, `/docs/changelog.md`):** Adição do guia introdutório do projeto e criação do registro histórico de alterações.
 - **Controle de Versão (`.gitignore`):** Definição das regras para ignorar arquivos sensíveis (como `.env`), caches (`__pycache__/`) e ambientes virtuais no repositório Git.
+
+## [0.1.1] - 2026-12-03
+
+### Adicionado (Added)
+- CRUD completo de dispositivos, com endpoints para criação, listagem, consulta por ID, atualização e exclusão.
+- Vinculação obrigatória dos dispositivos a um campus por meio de `campus_id`, permitindo o cadastro sem sala.
+- Isolamento dos dispositivos por campus nas operações do COADS, impedindo o acesso a dispositivos de outros campi.
+- Validação da compatibilidade entre o campus do dispositivo e o campus da sala associada.
+- Atualização dos dados de mock para preencher o `campus_id` dos dispositivos de acordo com o campus de suas salas.
+- Ajuste da listagem de dispositivos no painel administrativo para permitir dispositivos sem sala.
+- Migração do banco de dados para adicionar a chave estrangeira `campus_id` à tabela de dispositivos.
+
+

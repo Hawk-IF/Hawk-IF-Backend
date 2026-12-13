@@ -41,7 +41,13 @@ class DeviceAdmin(ModelView, model=Device):
     column_searchable_list = [Device.room , Device.name , Device.ip]
     
     column_formatters = {
-        Device.room : lambda model , table: f"{model.room.floor.section.campus.institution.acronym} - {model.room.floor.section.campus.acronym} - {model.room.number}"
+        Device.room: lambda model, table: (
+            f"{model.room.floor.section.campus.institution.acronym} - "
+            f"{model.room.floor.section.campus.acronym} - "
+            f"{model.room.number}"
+            if model.room is not None
+            else "Sem sala"
+        )
     }
     
     def list_query(self, request):
