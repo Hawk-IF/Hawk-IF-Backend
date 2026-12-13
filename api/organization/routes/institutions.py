@@ -72,5 +72,6 @@ def update_institution(
 def delete_institution(
     institution_id: UUID, repository: institution_repository_dep
 ) -> Response:
+    repository.get_by_id(institution_id)
     repository.delete_by_id(institution_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
