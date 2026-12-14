@@ -32,6 +32,7 @@ def get_floors(repository: floor_repository_dep , user : user_dep ,filters : Flo
         
     result = repository.get_paginate(
         **filter_select,
+        campus_id=user.campus_id
     )
     
     return result

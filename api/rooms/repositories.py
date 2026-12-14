@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from sqlalchemy.orm import selectinload
-from sqlmodel import Session, func, select
+from sqlmodel import Session, func, select , col
 
 from api.core.repository import BaseRepository
 from api.organization.models import Floor, Section
@@ -14,6 +14,9 @@ class RoomRepository(BaseRepository[Room]):
 
     def base_select(self):
         return select(self.model).join(self.model.floor).join(Floor.section).options(selectinload(self.model.floor))
+    
+    def base_count(self):
+        return select(func.count(col(self.model.id))).join(self.model.floor).join(Floor.section)
     
     def get_by_id(self, id , campus_id : UUID)->Room:
         query = self.base_select().where(self.model.id == id , Section.campus_id == campus_id)
