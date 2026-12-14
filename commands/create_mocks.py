@@ -15,6 +15,7 @@ if __package__ in (None, ""):
 from api.account.groups import SystemGroups
 from api.account.models import Group, User, UserGroups
 from api.organization.models import Campus, Floor, Institution, Section
+from api.integrations.models import IntegrationClient
 from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 from api.rooms.models import Device, Room
 from configs.setup import create_groups
@@ -254,6 +255,7 @@ def create_mock_data(
                     ],
                     room_id=room.id,
                     campus_id=floor_campus_ids[room.floor_id],
+                    entity_id=f"Device entity id mock {ip_address}"
                 )
             )
             device_index += 1

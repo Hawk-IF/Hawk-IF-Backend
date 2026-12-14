@@ -10,6 +10,8 @@ if __package__ in (None, ""):
 from api.account.models import Group, User, UserGroups
 from api.organization.models import Campus, Floor, Institution, Section
 from api.rooms.models import Device, Room
+from api.integrations.models import IntegrationClient
+
 from configs.database import engine
 
 with Session(engine) as session:
@@ -21,6 +23,8 @@ with Session(engine) as session:
     session.exec(delete(UserGroups))
     session.exec(delete(User))
     session.exec(delete(Group))
+    
+    session.exec(delete(IntegrationClient))
     
     session.exec(delete(Campus))
     session.exec(delete(Institution))
