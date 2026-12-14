@@ -38,6 +38,8 @@ from api.rooms.utils import get_room_status_by_device_state
 from api.rooms.validations import validate_room_creation, validate_update_room
 from configs.database import engine
 
+from api.rooms.filters import RoomsFilter
+
 router = APIRouter(tags=["Rooms"])
 
 @router.post(
@@ -65,7 +67,8 @@ def get_rooms(
     filters: RoomFilter = Query(),
 ):
     filters_selected = filters.model_dump(exclude_unset=True) 
-    return repository.get_paginate(
+    filterset = RoomsFilter(repository)
+    return filterset.filter(
         **filters_selected,
         campus_id=user.campus_id,
     )
