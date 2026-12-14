@@ -1,9 +1,8 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, Field
-
-from api.core.constants import REGISTRATION_CHAR_SIZE
+from pydantic import BaseModel, EmailStr
+from api.account.schemas.schemas_types import RegistrationStr
 
 
 class TokenPair(BaseModel):
@@ -20,6 +19,5 @@ class LoginAnyUser(BaseModel):
     email : EmailStr
     
 class LoginUser(BaseModel):
-    email : EmailStr | None = Field(default=None)
-    registration : str | None = Field(default=None , max_length=REGISTRATION_CHAR_SIZE)
+    identify : RegistrationStr | EmailStr
     password : str

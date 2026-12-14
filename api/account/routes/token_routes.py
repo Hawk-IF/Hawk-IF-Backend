@@ -60,10 +60,7 @@ def login_user(
     data : LoginUser,
     repository : user_repository_dep,  
 ):
-    not_null_data = data.model_dump(exclude_unset=True)
-    password = not_null_data.pop("password")
-    user = repository.get_first(**not_null_data)
-    
+    user = repository.get_all(email=data.identify,registration=data.identify)[0]
     error_message = "User identify or password is incorrect"
     
     if user is None:
@@ -73,7 +70,7 @@ def login_user(
         )
         
     user_is_create_with_suap(user)
-    valid_password(password , user.password , error_message)
+    valid_password(data.password , user.password , error_message)
     set_user_tokens(user , response)
     
     return user
