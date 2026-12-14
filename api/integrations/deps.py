@@ -1,11 +1,12 @@
-from fastapi import Depends
 from typing import Annotated
 
+from fastapi import Depends
+
+from api.integrations.models import IntegrationClient
+from api.integrations.repositories import IntegrationRepository
+from api.integrations.security import api_key_header, get_client
 from configs.database import session_dep
 
-from api.integrations.security import api_key_header , get_client
-from api.integrations.repositories import IntegrationRepository
-from api.integrations.models import IntegrationClient
 
 def integration_repository_factory(session : session_dep):
     return IntegrationRepository(session)

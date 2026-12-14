@@ -1,11 +1,10 @@
 from typing import Annotated
-from fastapi import Depends
+
 from authlib.integrations.starlette_client import OAuth
-
-
-from configs.settings import settings
+from fastapi import Depends
 
 from api.core.constants import SUAP_ACCESS_TOKEN_URL, SUAP_BASE_URL, SUAP_LOGIN_URL
+from configs.settings import settings
 
 oauth = OAuth()
 

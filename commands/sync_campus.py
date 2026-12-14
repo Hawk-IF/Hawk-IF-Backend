@@ -1,6 +1,7 @@
 import sys
-from pathlib import Path
 from asyncio import run
+from pathlib import Path
+
 from httpx import AsyncClient
 from sqlmodel import Session
 
@@ -8,18 +9,14 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
-from configs.settings import settings
-from configs.database import engine
-
 import api.account.models  # noqa: F401
 import api.integrations.models  # noqa: F401
 import api.rooms.models  # noqa: F401
-
-from api.organization.repositories import CampusRepository , InstitutionRepository
-
-from api.core.constants import SUAP_BASE_URL , SUAP_ACCESS_TOKEN_URL
-
 from api.account.schemas.suap_schemas import CampusSuap
+from api.core.constants import SUAP_ACCESS_TOKEN_URL, SUAP_BASE_URL
+from api.organization.repositories import CampusRepository, InstitutionRepository
+from configs.database import engine
+from configs.settings import settings
 
 
 async def login_user(client):

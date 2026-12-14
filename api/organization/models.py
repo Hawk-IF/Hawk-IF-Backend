@@ -9,8 +9,8 @@ from api.core.models import BaseModel
 
 if TYPE_CHECKING:
     from api.account.models import User
-    from api.rooms.models import Room
     from api.integrations.models import IntegrationClient
+    from api.rooms.models import Device, Room
 
 class Institution(BaseModel, table=True):
     __tablename__ = "institutions"

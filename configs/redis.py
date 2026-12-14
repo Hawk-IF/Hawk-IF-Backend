@@ -22,6 +22,7 @@ class RedisClient:
         
     def connect(self):
         self._client = Redis.from_url(self.connection_url,decode_responses=True)
+        logger.info("redis connect")
         
     async def close(self):
         if self._client is not None:

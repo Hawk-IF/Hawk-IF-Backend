@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import Column, Text, UniqueConstraint
 from sqlmodel import Field, Relationship
 
-from api.core.constants import IP_SIZE, MASK_SIZE, MEDIUM_CHAR_SIZE , LONG_CHAR_SIZE
+from api.core.constants import IP_SIZE, LONG_CHAR_SIZE, MASK_SIZE, MEDIUM_CHAR_SIZE
 from api.core.models import BaseModel
 from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 

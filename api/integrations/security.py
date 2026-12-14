@@ -1,5 +1,5 @@
-from fastapi.security import APIKeyHeader
 from fastapi.exceptions import HTTPException
+from fastapi.security import APIKeyHeader
 
 from api.integrations.repositories import IntegrationRepository
 

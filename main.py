@@ -1,6 +1,5 @@
 from contextlib import asynccontextmanager
 from logging import getLogger
-from sys import argv
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -41,6 +40,7 @@ app = FastAPI(
     version=settings.PROJECT_VERSION,
     lifespan=lifespan,
 )
+
 
 configure_admin(app)
 

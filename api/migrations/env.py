@@ -5,9 +5,9 @@ from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
 from api.account import models as account_models  # noqa: F401
+from api.integrations import models as integrations_models  # noqa: F401
 from api.organization import models as organization_models  # noqa: F401
 from api.rooms import models as rooms_models  # noqa: F401
-from api.integrations import models as integrations_models  # noqa: F401
 from configs.settings import settings
 
 # this is the Alembic Config object, which provides

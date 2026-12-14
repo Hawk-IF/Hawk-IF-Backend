@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Response, status , Request
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.sse import EventSourceResponse
 from sqlmodel import Session
 
@@ -16,8 +16,8 @@ from api.core.event_bus import (
 from api.core.schemas import ResponseListSchema
 from api.core.utils import get_event_data, valid_updated_data
 from api.integrations.deps import api_client_dep
-from api.organization.deps import floor_repository_dep 
-from api.rooms.deps import room_repository_dep
+from api.organization.deps import floor_repository_dep
+from api.rooms.deps import device_repository_dep, room_repository_dep
 from api.rooms.models import Room
 from api.rooms.repositories import RoomRepository
 from api.rooms.schemas import (
@@ -34,6 +34,7 @@ from api.rooms.services import (
     send_update_room_event_service,
     sent_delete_room_event_service,
 )
+from api.rooms.utils import get_room_status_by_device_state
 from api.rooms.validations import validate_room_creation, validate_update_room
 from configs.database import engine
 
@@ -152,7 +153,23 @@ async def delete_room(
     sent_delete_room_event_service(repository , user.campus_id , event_publisher)
 
 @router.post("/rooms/status/")
+@publish_events_after_success
 async def set_room_status(
-    data : RoomStatusChange
+    data : RoomStatusChange,
+    repository : device_repository_dep,
+    room_repository : room_repository_dep,
+    api_client : api_client_dep,
+    event_publisher : deferred_event_publish
 ):
-    pass
+    device = repository.get_or_404(entity_id = data.device_id)
+    room = device.room
+    room.status = get_room_status_by_device_state(data.state)
+    update_room = room_repository.update_by_id(room.id , room.model_dump())
+    send_update_room_event_service(
+        room_repository,
+        api_client.campus_id,
+        update_room,
+        event_publisher
+    )
+    
+    return "status update"

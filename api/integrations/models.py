@@ -1,11 +1,12 @@
-import sqlalchemy as sa
-from sqlmodel import Field , Relationship
 from uuid import UUID
 
-from api.core.models import BaseModel
-from api.core.constants import MEDIUM_CHAR_SIZE
+import sqlalchemy as sa
+from sqlmodel import Field, Relationship
 
+from api.core.constants import MEDIUM_CHAR_SIZE
+from api.core.models import BaseModel
 from api.organization.models import Campus
+
 
 class IntegrationClient(BaseModel,table=True):
     __tablename__ = "integration_client"
