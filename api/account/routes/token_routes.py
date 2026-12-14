@@ -25,9 +25,10 @@ system_is_in_dev = get_environment_is_equal("development")
     "/verify/",
     status_code=204
 )
-def verify_access_token(request : Request):
+def verify_access_token(request : Request , repository : user_repository_dep):
     token = request.cookies.get("access_token")
-    verify_token(token)
+    data = verify_token(token)
+    repository.get_by_id(data.sub)
 
 @router.post(
     "/refresh/",
