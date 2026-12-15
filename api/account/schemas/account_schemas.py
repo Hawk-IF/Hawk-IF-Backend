@@ -2,6 +2,7 @@ from datetime import datetime
 from uuid import UUID
 
 from pydantic import BaseModel, EmailStr
+
 from api.account.schemas.schemas_types import RegistrationStr
 
 

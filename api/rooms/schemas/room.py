@@ -49,7 +49,10 @@ class RoomDetail(BaseSystemSchema):
     floor : SimpleFloorSectionSchema
 
 class RoomFilter(PaginationSchema):
-    pass
+    name : str | None = Field(default=None)
+    status : list[RoomsStatus] = Field(default=[])
+    floors : list[UUID] = Field(default=[])
+    sections : list[UUID] = Field(default=[])
 
 class RoomStatusQuantity(BaseModel):
     Free : int

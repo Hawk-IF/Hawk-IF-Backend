@@ -18,6 +18,7 @@ from api.core.utils import get_event_data, valid_updated_data
 from api.integrations.deps import api_client_dep
 from api.organization.deps import floor_repository_dep
 from api.rooms.deps import device_repository_dep, room_repository_dep
+from api.rooms.filters import RoomsFilter
 from api.rooms.models import Room
 from api.rooms.repositories import RoomRepository
 from api.rooms.schemas import (
@@ -65,7 +66,8 @@ def get_rooms(
     filters: RoomFilter = Query(),
 ):
     filters_selected = filters.model_dump(exclude_unset=True) 
-    return repository.get_paginate(
+    filterset = RoomsFilter(repository)
+    return filterset.filter(
         **filters_selected,
         campus_id=user.campus_id,
     )

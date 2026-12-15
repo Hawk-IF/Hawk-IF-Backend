@@ -9,6 +9,7 @@ from api.account.models import User
 from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import floor_repository_dep, section_repository_dep
+from api.organization.filters import FloorsFilter
 from api.organization.models import Floor, Section
 from api.organization.schemas import FloorCreate, FloorFilter, FloorRead, FloorUpdate
 from api.organization.validations import validate_floor_creation, validate_update_floor
@@ -27,15 +28,18 @@ def create_floor(data: FloorCreate, repository: floor_repository_dep , section_r
 
 
 @router.get("/floors/", response_model=ResponseListSchema[FloorRead])
-def get_floors(repository: floor_repository_dep , user : user_dep ,filters : FloorFilter = Query()) -> list[Floor]:
+def get_floors(
+    repository: floor_repository_dep,
+    user: user_dep,
+    filters: FloorFilter = Query(), 
+):
     filter_select = filters.model_dump(exclude_unset=True)
-        
-    result = repository.get_paginate(
+    filterset = FloorsFilter(repository)
+
+    return filterset.filter(
         **filter_select,
-        campus_id=user.campus_id
+        campus_id=user.campus_id,
     )
-    
-    return result
 
 
 @router.get(
@@ -58,7 +62,7 @@ def update_floor(
     not_none_data = valid_updated_data(data)
     validate_update_floor(floor_id,data,user,repository , section_repository)
     return repository.update_by_id(floor_id, not_none_data)
-
+ 
 
 @router.delete(
     "/floors/{floor_id}/", 
