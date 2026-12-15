@@ -9,6 +9,7 @@ from api.account.models import User
 from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import section_repository_dep
+from api.organization.filters import SectionsFilter
 from api.organization.models import Section
 from api.organization.schemas import (
     SectionCreate,
@@ -42,13 +43,15 @@ def create_section(
 )
 def get_sections(
     repository: section_repository_dep,
-    user : user_dep,
-    filters : SectionFilter = Query(),
+    user: user_dep,
+    filters: SectionFilter = Query(),
 ):
-    filter_select = filters.model_dump(exclude_unset=True)    
-    return repository.get_paginate(
-        campus_id = user.campus_id,
-        **filter_select
+    filter_select = filters.model_dump(exclude_unset=True)
+    filterset = SectionsFilter(repository)
+
+    return filterset.filter(
+        **filter_select,
+        campus_id=user.campus_id,
     )
 
 

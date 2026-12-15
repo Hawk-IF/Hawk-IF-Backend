@@ -26,4 +26,4 @@ class SectionRead(BaseSystemSchema):
     campus_id: UUID
 
 class SectionFilter(PaginationSchema):
-    pass
+    name: str | None = None

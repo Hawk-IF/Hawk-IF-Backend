@@ -33,3 +33,9 @@ class InstitutionsFilter(BaseFilter[Institution]):
         "name": ILikeFilter(Institution.name),
         "acronym": ILikeFilter(Institution.acronym),
     }
+
+class SectionsFilter(BaseFilter[Section]):
+    fields = {
+        "name": ILikeFilter(Section.name),
+        "campus_id": EqualIdFilter(Section.campus_id),
+    }
