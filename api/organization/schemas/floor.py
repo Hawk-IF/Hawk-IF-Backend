@@ -3,6 +3,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
 
 from api.core.schemas import BaseSystemSchema, PaginationSchema
+from api.organization.schemas.section import SimpleSectionSchema
 
 
 class FloorCreate(BaseModel):
@@ -25,19 +26,16 @@ class FloorUpdate(FloorCreate):
 
 class FloorRead(BaseSystemSchema):
     number: int
-    section_id: UUID
+    section: SimpleSectionSchema
 
 class FloorFilter(
     PaginationSchema
 ):
     pass
-
-class SimpleSectionSchema(BaseSystemSchema):
-    model_config = ConfigDict(from_attributes=True)
-    name : str
     
 class SimpleFloorSectionSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    
+
+    id: UUID
     number : int
     section : SimpleSectionSchema

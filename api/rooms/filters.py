@@ -1,7 +1,8 @@
 
+from api.core.filters import BaseFilter, EqualIdFilter, ILikeFilter, InListFilter
+from api.organization.models import Floor, Section
 from api.rooms.models import Room
-from api.organization.models import Section , Floor
-from api.core.filters import BaseFilter , ILikeFilter , EqualIdFilter , InListFilter
+
 
 class RoomsFilter(BaseFilter):
     fields = {
