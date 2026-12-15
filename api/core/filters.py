@@ -39,7 +39,7 @@ class EqualFilter(IFilterField):
         return self.field == value
 
     def valid_data(self, data):
-        return data is not None        
+        return data is not None    
     
 class InListFilter(IFilterField):
     def get_statement(self, value):

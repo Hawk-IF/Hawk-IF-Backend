@@ -33,4 +33,8 @@ class DeviceRead(BaseSystemSchema):
 
 
 class DeviceFilter(PaginationSchema):
-    pass
+    name: str | None = None
+    ip: str | None = None
+    mask: str | None = None
+    room_id: UUID | None = None
+    type: list[DevicesTypes] | None = None

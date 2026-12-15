@@ -7,6 +7,7 @@ from api.account.groups import SystemGroups
 from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import campus_repository_dep
+from api.organization.filters import CampusesFilter
 from api.organization.models import Campus
 from api.organization.schemas import (
     CampusCreate,
@@ -33,12 +34,14 @@ def create_campus(data: CampusCreate, repository: campus_repository_dep) -> Camp
     "/campuses/",
     response_model=ResponseListSchema[CampusRead],
 )
-def get_campuses(repository: campus_repository_dep , filters : CampusFilter = Query()) -> list[Campus]:
+def get_campuses(
+    repository: campus_repository_dep,
+    filters: CampusFilter = Query(),
+):
     filter_select = filters.model_dump(exclude_unset=True)
-    
-    return repository.get_paginate(
-        **filter_select,
-    )
+    filterset = CampusesFilter(repository)
+
+    return filterset.filter(**filter_select)
 
 @router.get(
     "/campuses/{campus_id}/", 
