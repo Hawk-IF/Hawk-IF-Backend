@@ -12,6 +12,7 @@ from api.organization.deps import floor_repository_dep, section_repository_dep
 from api.organization.models import Floor, Section
 from api.organization.schemas import FloorCreate, FloorFilter, FloorRead, FloorUpdate
 from api.organization.validations import validate_floor_creation, validate_update_floor
+from api.organization.filters import FloorFilterset
 
 router = APIRouter(tags=["Floors"])
 
@@ -29,8 +30,8 @@ def create_floor(data: FloorCreate, repository: floor_repository_dep , section_r
 @router.get("/floors/", response_model=ResponseListSchema[FloorRead])
 def get_floors(repository: floor_repository_dep , user : user_dep ,filters : FloorFilter = Query()) -> list[Floor]:
     filter_select = filters.model_dump(exclude_unset=True)
-        
-    result = repository.get_paginate(
+    filterset = FloorFilterset(repository)
+    result = filterset.filter(
         **filter_select,
         campus_id=user.campus_id
     )

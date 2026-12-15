@@ -31,7 +31,7 @@ class FloorRead(BaseSystemSchema):
 class FloorFilter(
     PaginationSchema
 ):
-    pass
+    sections : list[UUID] = Field(default=[])
     
 class SimpleFloorSectionSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
