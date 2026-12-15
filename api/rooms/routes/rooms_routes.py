@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Request, Response, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status , HTTPException
 from fastapi.sse import EventSourceResponse
 from sqlmodel import Session
 
@@ -164,6 +164,13 @@ async def set_room_status(
     event_publisher : deferred_event_publish
 ):
     device = repository.get_or_404(entity_id = data.device_id)
+    
+    if not device.campus_id == api_client.campus_id:
+        raise HTTPException(
+            403,
+            detail="device is can't update a room from this campus"
+        )
+    
     room = device.room
     room.status = get_room_status_by_device_state(data.state)
     update_room = room_repository.update_by_id(room.id , room.model_dump())
