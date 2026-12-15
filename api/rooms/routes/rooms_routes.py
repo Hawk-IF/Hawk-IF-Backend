@@ -18,6 +18,7 @@ from api.core.utils import get_event_data, valid_updated_data
 from api.integrations.deps import api_client_dep
 from api.organization.deps import floor_repository_dep
 from api.rooms.deps import device_repository_dep, room_repository_dep
+from api.rooms.filters import RoomsFilter
 from api.rooms.models import Room
 from api.rooms.repositories import RoomRepository
 from api.rooms.schemas import (
@@ -37,8 +38,6 @@ from api.rooms.services import (
 from api.rooms.utils import get_room_status_by_device_state
 from api.rooms.validations import validate_room_creation, validate_update_room
 from configs.database import engine
-
-from api.rooms.filters import RoomsFilter
 
 router = APIRouter(tags=["Rooms"])
 

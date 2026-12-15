@@ -1,11 +1,11 @@
 from uuid import UUID
 
 from sqlalchemy.orm import selectinload
-from sqlmodel import Session, func, select , col
+from sqlmodel import Session, col, func, select
 
 from api.core.repository import BaseRepository
 from api.organization.models import Floor, Section
-from api.rooms.models import Device, Room , RoomsStatus
+from api.rooms.models import Device, Room, RoomsStatus
 
 
 class RoomRepository(BaseRepository[Room]):

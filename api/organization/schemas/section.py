@@ -1,9 +1,10 @@
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.core.constants import MEDIUM_CHAR_SIZE
 from api.core.schemas import BaseSystemSchema, PaginationSchema
+from api.organization.schemas.campus import SimpleCampusSchema
 
 
 class SectionCreate(BaseModel):
@@ -23,7 +24,13 @@ class SectionUpdate(SectionCreate):
 
 class SectionRead(BaseSystemSchema):
     name: str
-    campus_id: UUID
+    campus: SimpleCampusSchema
 
 class SectionFilter(PaginationSchema):
     pass
+
+class SimpleSectionSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str

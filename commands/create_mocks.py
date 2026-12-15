@@ -14,8 +14,8 @@ if __package__ in (None, ""):
 
 from api.account.groups import SystemGroups
 from api.account.models import Group, User, UserGroups
-from api.organization.models import Campus, Floor, Institution, Section
 from api.integrations.models import IntegrationClient
+from api.organization.models import Campus, Floor, Institution, Section
 from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 from api.rooms.models import Device, Room
 from configs.setup import create_groups

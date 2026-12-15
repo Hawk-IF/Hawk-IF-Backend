@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sqlmodel import Session, select , func , col
+from sqlmodel import Session, col, func, select
 
 from api.core.repository import BaseRepository
 from api.organization.models import Campus, Floor, Institution, Section
