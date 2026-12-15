@@ -4,7 +4,9 @@ from pydantic import BaseModel, Field
 
 from api.core.constants import IP_SIZE, MASK_SIZE, MEDIUM_CHAR_SIZE
 from api.core.schemas import BaseSystemSchema, PaginationSchema
+from api.organization.schemas.campus import SimpleCampusSchema
 from api.rooms.enums import DevicesTypes
+from api.rooms.schemas.room import SimpleRoomSchema
 
 
 class DeviceCreate(BaseModel):
@@ -28,9 +30,8 @@ class DeviceRead(BaseSystemSchema):
     ip: str
     mask: str
     type: DevicesTypes
-    room_id: UUID | None
-    campus_id: UUID
-
+    room: SimpleRoomSchema | None
+    campus: SimpleCampusSchema
 
 class DeviceFilter(PaginationSchema):
-    pass
+    pass    

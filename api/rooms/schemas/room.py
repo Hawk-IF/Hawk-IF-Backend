@@ -63,3 +63,10 @@ class RoomStatusChange(BaseModel):
     device_id : str
     state : Literal["on","off"]
     observed_at : datetime
+
+class SimpleRoomSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    number: int    
