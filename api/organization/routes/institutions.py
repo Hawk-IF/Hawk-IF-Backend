@@ -7,6 +7,7 @@ from api.account.groups import SystemGroups
 from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import institution_repository_dep
+from api.organization.filters import InstitutionsFilter
 from api.organization.models import Institution
 from api.organization.schemas import (
     FilterInstitution,
@@ -33,13 +34,12 @@ def create_institution(
 )
 def get_institutions(
     repository: institution_repository_dep,
-    filters : FilterInstitution = Query()
-) -> ResponseListSchema[InstitutionRead]:
-    
-    return repository.get_paginate(
-        filters.limit,
-        filters.offset,
-    )
+    filters: FilterInstitution = Query(),
+):
+    filter_select = filters.model_dump(exclude_unset=True)
+    filterset = InstitutionsFilter(repository)
+
+    return filterset.filter(**filter_select)
 
 @router.get(
     "/institutions/{institution_id}/",

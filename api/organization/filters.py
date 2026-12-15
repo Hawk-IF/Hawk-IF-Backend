@@ -1,5 +1,5 @@
 from api.core.filters import BaseFilter, EqualFilter, EqualIdFilter, ILikeFilter
-from api.organization.models import Campus, Floor, Section
+from api.organization.models import Campus, Floor, Institution, Section
 
 
 class CampusesFilter(BaseFilter[Campus]):
@@ -26,4 +26,10 @@ class FloorsFilter(BaseFilter[Floor]):
         "campus_id": EqualIdFilter(
             Section.campus_id
             ),
+    }
+
+class InstitutionsFilter(BaseFilter[Institution]):
+    fields = {
+        "name": ILikeFilter(Institution.name),
+        "acronym": ILikeFilter(Institution.acronym),
     }
