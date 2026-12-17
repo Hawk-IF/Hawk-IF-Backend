@@ -8,6 +8,7 @@ from api.account.groups import SystemGroups
 from api.account.models import User
 from api.core.schemas import ResponseListSchema
 from api.rooms.deps import device_repository_dep, room_repository_dep
+from api.rooms.filters import DevicesFilter
 from api.rooms.models import Device
 from api.rooms.schemas import (
     DeviceCreate,
@@ -40,14 +41,16 @@ def create_device(
 @router.get("/devices/", response_model=ResponseListSchema[DeviceRead])
 def get_devices(
     repository: device_repository_dep,
-    user: user_dep,
+    user: User = Depends(require_groups(SystemGroups.COADS_GROUP)),
     filters: DeviceFilter = Query(),
 ):
-        
-    return repository.get_paginate(
+    filters_selected = filters.model_dump(exclude_unset=True)
+
+    filterset = DevicesFilter(repository)
+
+    return filterset.filter(
+        **filters_selected,
         campus_id=user.campus_id,
-        limit=filters.limit,
-        offset=filters.offset,
     )
 
 

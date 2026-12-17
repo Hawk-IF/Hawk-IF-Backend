@@ -49,6 +49,8 @@ class InstitutionRead(BaseSystemSchema):
     acronym: str
 
 class FilterInstitution(PaginationSchema):
+    name: str | None = None
+    acronym: str | None = None
     pass
 
 class SimpleInstitutionSchema(BaseModel):

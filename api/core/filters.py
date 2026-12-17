@@ -33,6 +33,13 @@ class EqualIdFilter(IFilterField):
     
     def valid_data(self, data):
         return data is not None and isinstance(data,UUID)
+
+class EqualFilter(IFilterField):
+    def get_statement(self, value):
+        return self.field == value
+
+    def valid_data(self, data):
+        return data is not None    
     
 class InListFilter(IFilterField):
     def get_statement(self, value):

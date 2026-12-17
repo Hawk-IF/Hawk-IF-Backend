@@ -27,6 +27,7 @@ class SectionRead(BaseSystemSchema):
     campus: SimpleCampusSchema
 
 class SectionFilter(PaginationSchema):
+    name: str | None = None
     pass
 
 class SimpleSectionSchema(BaseModel):

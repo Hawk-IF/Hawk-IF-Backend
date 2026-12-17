@@ -46,9 +46,9 @@ class CampusRead(BaseSystemSchema):
     institution:  SimpleInstitutionSchema
 
 class CampusFilter(PaginationSchema):
-    institution_id : UUID | None = Field(
-        default=None
-    )
+    name: str | None = None
+    acronym: str | None = None
+    institution_id: UUID | None = None
     
 class UserCampusSchema(BaseModel):
 
