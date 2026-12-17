@@ -1,8 +1,8 @@
-from fastapi import Request, Response
+from fastapi import HTTPException, Request, Response
 from fastapi.routing import APIRouter
 
 from api.account.deps import user_dep, user_repository_dep
-from api.account.schemas.account_schemas import LoginAnyUser
+from api.account.schemas.account_schemas import LoginAnyUser, LoginUser
 from api.account.schemas.user_schemas import SimpleUserInfos
 from api.account.security import (
     create_access_token,
@@ -11,6 +11,7 @@ from api.account.security import (
     set_tokens,
     verify_token,
 )
+from api.account.utils import set_user_tokens, user_is_create_with_suap, valid_password
 from api.core.environments import allowed_environments, get_environment_is_equal
 
 router = APIRouter(
@@ -24,9 +25,10 @@ system_is_in_dev = get_environment_is_equal("development")
     "/verify/",
     status_code=204
 )
-def verify_access_token(request : Request):
+def verify_access_token(request : Request , repository : user_repository_dep):
     token = request.cookies.get("access_token")
-    verify_token(token)
+    data = verify_token(token)
+    repository.get_by_id(data.sub)
 
 @router.post(
     "/refresh/",
@@ -49,6 +51,30 @@ def logout_user(response : Response , user : user_dep):
         "refresh_token",
         path="/token/refresh"
     )
+    
+@router.post(
+    "/access/",
+    response_model=SimpleUserInfos,
+)
+def login_user(
+    response : Response,
+    data : LoginUser,
+    repository : user_repository_dep,  
+):
+    user = repository.get_all(email=data.identify,registration=data.identify)[0]
+    error_message = "User identify or password is incorrect"
+    
+    if user is None:
+        raise HTTPException(
+            400,
+            detail=error_message
+        )
+        
+    user_is_create_with_suap(user)
+    valid_password(data.password , user.password , error_message)
+    set_user_tokens(user , response)
+    
+    return user
 
 @router.post(
     "/login-any-user/",

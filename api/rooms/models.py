@@ -4,12 +4,12 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import Column, Text, UniqueConstraint
 from sqlmodel import Field, Relationship
 
-from api.core.constants import IP_SIZE, MASK_SIZE, MEDIUM_CHAR_SIZE
+from api.core.constants import IP_SIZE, LONG_CHAR_SIZE, MASK_SIZE, MEDIUM_CHAR_SIZE
 from api.core.models import BaseModel
 from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 
 if TYPE_CHECKING:
-    from api.organization.models import Floor
+    from api.organization.models import Campus, Floor
 
 
 class Room(BaseModel, table=True):
@@ -40,7 +40,8 @@ class Device(BaseModel, table=True):
     ip: str = Field(max_length=IP_SIZE, nullable=False, unique=True)
     mask: str = Field(max_length=MASK_SIZE, nullable=False)
     type: DevicesTypes = Field(default=DevicesTypes.SENSORS, nullable=False)
-
+    entity_id : str = Field(unique=True , max_length=LONG_CHAR_SIZE , nullable=False)
+    
     room_id: Optional[uuid.UUID] = Field(
         default=None,
         foreign_key="rooms.id",
@@ -49,3 +50,12 @@ class Device(BaseModel, table=True):
     )
     
     room: Optional["Room"] = Relationship(back_populates="devices")
+
+    campus_id: uuid.UUID = Field(
+        foreign_key="campuses.id",
+        nullable=False,
+        index=True,
+    )
+
+    campus: "Campus" = Relationship(back_populates="devices")
+    

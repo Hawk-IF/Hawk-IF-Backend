@@ -1,3 +1,5 @@
+from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -47,9 +49,24 @@ class RoomDetail(BaseSystemSchema):
     floor : SimpleFloorSectionSchema
 
 class RoomFilter(PaginationSchema):
-    pass
+    name : str | None = Field(default=None)
+    status : list[RoomsStatus] = Field(default=[])
+    floors : list[UUID] = Field(default=[])
+    sections : list[UUID] = Field(default=[])
 
 class RoomStatusQuantity(BaseModel):
     Free : int
     Used : int
     Inaccessible : int
+
+class RoomStatusChange(BaseModel):
+    device_id : str
+    state : Literal["on","off"]
+    observed_at : datetime
+
+class SimpleRoomSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    number: int    

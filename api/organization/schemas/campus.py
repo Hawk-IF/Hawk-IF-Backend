@@ -4,7 +4,10 @@ from pydantic import AliasPath, BaseModel, ConfigDict, Field
 
 from api.core.constants import MEDIUM_CHAR_SIZE, SHORT_CHAR_SIZE
 from api.core.schemas import BaseSystemSchema, PaginationSchema
-from api.organization.schemas.institution import InstitutionCreate
+from api.organization.schemas.institution import (
+    InstitutionCreate,
+    SimpleInstitutionSchema,
+)
 
 
 class CampusCreate(BaseModel):
@@ -40,7 +43,7 @@ class CampusUpdate(CampusCreate):
 class CampusRead(BaseSystemSchema):
     name: str
     acronym: str
-    institution_id: UUID
+    institution:  SimpleInstitutionSchema
 
 class CampusFilter(PaginationSchema):
     institution_id : UUID | None = Field(
@@ -51,4 +54,11 @@ class UserCampusSchema(BaseModel):
 
     name: str
     acronym: str
-    institution: InstitutionCreate
+    institution: SimpleInstitutionSchema
+
+class SimpleCampusSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    acronym: str    

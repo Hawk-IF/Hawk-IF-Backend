@@ -14,6 +14,7 @@ if __package__ in (None, ""):
 
 from api.account.groups import SystemGroups
 from api.account.models import Group, User, UserGroups
+from api.integrations.models import IntegrationClient
 from api.organization.models import Campus, Floor, Institution, Section
 from api.rooms.enums import DevicesTypes, RoomsStatus, RoomsTypes
 from api.rooms.models import Device, Room
@@ -185,6 +186,14 @@ def create_mock_data(
             floors.append(Floor(number=floor_number, section_id=section.id))
             next_floor_by_section[section.id] += 1
     floor_options = [*existing_floors, *floors]
+    floor_campus_ids = {
+        floor.id: next(
+            section.campus_id
+            for section in section_options
+            if section.id == floor.section_id
+        )
+        for floor in floor_options
+    }
     _require_available_parents(
         quantities["rooms"], floor_options, "andares", "salas"
     )
@@ -245,6 +254,8 @@ def create_mock_data(
                         (room_index + device_number) % len(device_types)
                     ],
                     room_id=room.id,
+                    campus_id=floor_campus_ids[room.floor_id],
+                    entity_id=f"Device entity id mock {ip_address}"
                 )
             )
             device_index += 1

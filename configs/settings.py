@@ -72,6 +72,8 @@ class Settings(BaseSettings):
     # Suap
     SUAP_CLIENT_ID : str = ""
     SUAP_CLIENT_SECRET : str = ""
+    SUAP_API_KEY : str
+    SUAP_API_KEY_SECRET : str
     
     # Front
     APP_URL : str = "http://hawkif.localhost:8080/"

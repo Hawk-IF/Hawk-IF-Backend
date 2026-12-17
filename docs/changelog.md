@@ -37,3 +37,15 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - Testes automatizados de CRUD para as rotas de instituições e campi, incluindo validações de dados, paginação, atualização parcial, identificadores UUID e permissões de acesso.
 - Fixtures e factories de teste para instituições, campi e coordenadores institucionais, além de melhorias no mixin de verificação de permissões.
 - Remoção da rota incompleta `POST /rooms/status` e de sua dependência não utilizada.
+## [0.1.1] - 2026-12-03
+
+### Adicionado (Added)
+- CRUD completo de dispositivos, com endpoints para criação, listagem, consulta por ID, atualização e exclusão.
+- Vinculação obrigatória dos dispositivos a um campus por meio de `campus_id`, permitindo o cadastro sem sala.
+- Isolamento dos dispositivos por campus nas operações do COADS, impedindo o acesso a dispositivos de outros campi.
+- Validação da compatibilidade entre o campus do dispositivo e o campus da sala associada.
+- Atualização dos dados de mock para preencher o `campus_id` dos dispositivos de acordo com o campus de suas salas.
+- Ajuste da listagem de dispositivos no painel administrativo para permitir dispositivos sem sala.
+- Migração do banco de dados para adicionar a chave estrangeira `campus_id` à tabela de dispositivos.
+
+

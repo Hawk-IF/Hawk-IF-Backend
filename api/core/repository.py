@@ -22,6 +22,9 @@ class ReadRepository(Generic[ModelType]):
     def base_select(self):
         return select(self.model)
     
+    def base_count(self):
+        return select(func.count(col(self.model.id)))
+    
     def _get_filters(self ,**filters):
         clauses = []
         
@@ -65,7 +68,7 @@ class ReadRepository(Generic[ModelType]):
     
     def count(self , **filters)->int:
         clauses = clauses = self._get_filters(**filters)
-        query = select(func.count(col(self.model.id))).where(or_(*clauses))
+        query = self.base_count().where(or_(*clauses))
         return self.session.exec(query).one()
     
     def get_paginate(self ,limit : int = 10 , offset : int = 0 , **filters):
@@ -123,7 +126,6 @@ class BaseRepository(
         filters = {}
         for key in self.get_create_keys:
             filters[key] = kwargs.get(key)
-        
         db_obj = self.get_first(
             **filters
         )

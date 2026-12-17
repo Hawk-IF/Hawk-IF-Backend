@@ -8,6 +8,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     
 from api.account.models import Group, User, UserGroups
+from api.integrations.models import IntegrationClient
 from api.organization.models import Campus, Floor, Institution, Section
 from api.rooms.models import Device, Room
 from configs.database import engine
@@ -21,6 +22,8 @@ with Session(engine) as session:
     session.exec(delete(UserGroups))
     session.exec(delete(User))
     session.exec(delete(Group))
+    
+    session.exec(delete(IntegrationClient))
     
     session.exec(delete(Campus))
     session.exec(delete(Institution))
