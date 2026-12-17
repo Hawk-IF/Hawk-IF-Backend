@@ -31,6 +31,12 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - **Documentação Inicial (`README.md`, `/docs/changelog.md`):** Adição do guia introdutório do projeto e criação do registro histórico de alterações.
 - **Controle de Versão (`.gitignore`):** Definição das regras para ignorar arquivos sensíveis (como `.env`), caches (`__pycache__/`) e ambientes virtuais no repositório Git.
 
+## 2026-12-13
+
+### Adicionado (Added)
+- Testes automatizados de CRUD para as rotas de instituições e campi, incluindo validações de dados, paginação, atualização parcial, identificadores UUID e permissões de acesso.
+- Fixtures e factories de teste para instituições, campi e coordenadores institucionais, além de melhorias no mixin de verificação de permissões.
+- Remoção da rota incompleta `POST /rooms/status` e de sua dependência não utilizada.
 ## [0.1.1] - 2026-12-03
 
 ### Adicionado (Added)
