@@ -9,7 +9,7 @@ from api.account.models import User
 from api.core.schemas import ResponseListSchema
 from api.core.utils import valid_updated_data
 from api.organization.deps import floor_repository_dep, section_repository_dep
-from api.organization.filters import FloorsFilter
+from api.organization.filters import FloorFilterset, FloorsFilter
 from api.organization.models import Floor, Section
 from api.organization.schemas import FloorCreate, FloorFilter, FloorRead, FloorUpdate
 from api.organization.validations import validate_floor_creation, validate_update_floor

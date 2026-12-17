@@ -1,4 +1,5 @@
 from typing import Optional
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -50,3 +51,11 @@ class InstitutionRead(BaseSystemSchema):
 class FilterInstitution(PaginationSchema):
     name: str | None = None
     acronym: str | None = None
+    pass
+
+class SimpleInstitutionSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    acronym: str
